@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from vsme.models import Indicateur
 from vsme.tests.test_indicateurs import INDICATEURS_VSME_BASE_URL
 
@@ -75,7 +77,7 @@ def test_estimation_emissions_GES_scopes_1_et_2_calcule_le_total_sans_intensite_
     assert "intensite_GES" not in data
 
 
-def test_nombre_heures_formation_par_genre_sans_nombre_moyen_calcule(rapport_vsme):
+def test_nombre_moyen_heures_formation_sans_donnee_calculee(rapport_vsme):
     Indicateur.objects.create(
         rapport_vsme=rapport_vsme,
         schema_id="B8-39-b",
@@ -84,15 +86,9 @@ def test_nombre_heures_formation_par_genre_sans_nombre_moyen_calcule(rapport_vsm
     indicateur = Indicateur.objects.create(
         rapport_vsme=rapport_vsme,
         schema_id="B10-42-d",
-        data={
-            "nombre_heures_formation_par_genre": {
-                "homme": {"total_heures_formation": 10}
-            }
-        },
+        data={"nombre_moyen_heures_formation": "12.5"},
     )
 
     data = indicateur.data
 
-    assert data["nombre_heures_formation_par_genre"]["homme"] == {
-        "total_heures_formation": 10
-    }
+    assert data == {"nombre_moyen_heures_formation": Decimal("12.5")}
