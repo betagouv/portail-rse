@@ -64,7 +64,7 @@
         "export_xlsx": {
             "cellule": "B4"
         },
-        "si_pertinent": "Non applicable si l’entreprise emploie moins de 150 salariés, en notant que ce seuil sera ramené à 100 salariés à partir du 7 juin 2031."
+        "si_pertinent": "Non applicable si l’entreprise n'y est pas déjà tenue, en vertu du droit de l’Union ou d’autres réglementations nationales"
     },
     "B10-42-c": {
         "titre": "Part de salariés couverts par des conventions collectives",
