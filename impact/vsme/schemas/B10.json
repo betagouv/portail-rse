@@ -123,47 +123,18 @@
     },
     "B10-42-d": {
         "titre": "Nombre moyen d'heures de formation",
-        "description": "Indiquer le nombre moyen d’heures de formation par an et par salarié, ventilé par genre.",
-        "ancre": "nombre_heures_formation_par_genre",
+        "description": "Indiquer le nombre moyen d’heures de formation par an et par salarié.",
+        "ancre": "nombre_moyen_heures_formation",
         "champs": [
             {
-                "id": "nombre_heures_formation_par_genre",
-                "label": "Nombre moyen d'heures de formation",
-                "type": "tableau_lignes_fixes",
-                "colonnes": [
-                    {
-                        "id": "total_heures_formation",
-                        "label": "Total des heures de formation suivies par les salariés",
-                        "type": "nombre_decimal",
-                        "unité": "heures"
-                    }
-                ],
-                "lignes": [
-                    {
-                        "id": "homme",
-                        "label": "Hommes"
-                    },
-                    {
-                        "id": "femme",
-                        "label": "Femmes"
-                    },
-                    {
-                        "id": "autre",
-                        "label": "Autres"
-                    },
-                    {
-                        "id": "non_communique",
-                        "label": "Non communiqué"
-                    }
-                ],
-                "export_pptx": {
-                    "diapo": "B10-formation",
-                    "shape": "Table 2"
-                }
+                "id": "nombre_moyen_heures_formation",
+                "label": "Nombre moyen d'heures de formation par an et par salarié",
+                "type": "nombre_decimal",
+                "unité": "heures"
             }
         ],
         "export_xlsx": {
-            "cellule": "H4"
+            "cellule": "G4"
         }
     }
 }
