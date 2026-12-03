@@ -36,7 +36,7 @@
         "champs": [
             {
                 "id": "deces_accidents_travail",
-                "label": "Nombre de décès dus à des accidents du travail",
+                "label": "Nombre de décès dus à des accidents du travail comptabilisables",
                 "type": "nombre_entier",
                 "obligatoire": true,
                 "export_pptx": {

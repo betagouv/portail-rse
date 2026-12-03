@@ -266,7 +266,7 @@
     },
     "B1-24-e-vi": {
         "titre": "Pays d’exercice",
-        "description": "Indiquer les pays où sont exercées les activités principales et la localisation d’actifs présentant un intérêt significatif.",
+        "description": "Indiquer les pays où sont exercées les activités principales et la localisation des actifs importants.",
         "ancre": "pays",
         "champs": [
             {

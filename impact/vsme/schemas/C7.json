@@ -1,7 +1,7 @@
 {
     "C7-62-ab": {
         "titre": "Incidents en matière de droits de l’homme au sein du personnel",
-        "description": "Indiquer si l'entreprise a confirmé des incidents grave en matière de droits de l'homme au sein de son personnel et préciser les actions entreprises pour y répondre.",
+        "description": "Indiquer s'il y a des incidents avérés en matière de droits de l'homme au sein de son personnel et préciser les actions entreprises pour y répondre.",
         "ancre": "incidents_droits_de_l_homme_internes",
         "champs": [
             {
