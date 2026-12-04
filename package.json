@@ -10,10 +10,14 @@
     "compile:css": "sass impact/static/scss:impact/static/css",
     "compile:css:watch": "sass impact/static/scss:impact/static/css --watch",
     "dsfr": "rm -rf impact/static/dsfr && cp -r node_modules/@gouvfr/dsfr/dist impact/static/dsfr",
-    "build": "npm run compile:css && npm run dsfr"
+    "htmx": "rm -rf impact/static/htmx && mkdir -p impact/static/htmx && cp node_modules/htmx.org/dist/htmx.min.js impact/static/htmx/",
+    "idiomorph": "rm -rf impact/static/idiomorph && mkdir -p impact/static/idiomorph && cp node_modules/idiomorph/dist/idiomorph-ext.min.js impact/static/idiomorph/",
+    "build": "npm run compile:css && npm run dsfr && npm run htmx && npm run idiomorph"
   },
   "devDependencies": {
     "@gouvfr/dsfr": "^1.12.0",
+    "htmx.org": "^2.0.11",
+    "idiomorph": "^0.7.4",
     "sass": "^1.70.0"
   }
 }
