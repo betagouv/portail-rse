@@ -3,6 +3,8 @@ export
 
 run:
 	npm run dsfr
+	npm run htmx
+	npm run idiomorph
 	uv run honcho --procfile Procfile.dev start
 
 web:
