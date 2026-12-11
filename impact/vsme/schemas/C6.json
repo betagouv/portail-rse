@@ -71,6 +71,7 @@
             }
         ],
         "si_pertinent": "L'entreprise ne dispose pas d’un code de conduite ou d’une politique en matière de droits de l’homme pour son personnel",
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "A4"
         }
@@ -91,6 +92,7 @@
                 }
             }
         ],
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "G4"
         }

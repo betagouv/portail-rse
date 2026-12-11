@@ -3,6 +3,7 @@ from decimal import Decimal
 
 import pytest
 
+from vsme.models import EXIGENCES_DE_PUBLICATION
 from vsme.models import Indicateur
 from vsme.models import RapportVSME
 
@@ -253,3 +254,51 @@ def test_rapport_vsme_est_complet_si_progression_a_100(
     )
 
     assert rapport_vsme.est_complet is est_complet
+
+
+@pytest.mark.parametrize(
+    "nombre_salaries, est_volontaire", [(5, True), (10, True), (11, False)]
+)
+def test_indicateur_volontaire_si_10_salariés_ou_moins(
+    nombre_salaries, est_volontaire, rapport_vsme
+):
+    rapport_vsme.indicateurs.create(
+        schema_id="B1-24-e-v",  # indicateur nombre salariés
+        data={"methode_comptabilisation": "ETP", "nombre_salaries": nombre_salaries},
+    )
+
+    assert (
+        rapport_vsme.indicateur_est_volontaire(Indicateur.get_schema("C3-54-p1"))
+        is est_volontaire
+    )
+
+
+def test_indicateur_non_volontaire_si_nombre_salariés_non_renseigné(rapport_vsme):
+    assert not rapport_vsme.indicateur_est_volontaire(
+        Indicateur.get_schema("C3-54-p1")
+    )
+
+
+def test_indicateur_non_volontaire_si_absent_de_la_liste(rapport_vsme):
+    rapport_vsme.indicateurs.create(
+        schema_id="B1-24-e-v",  # indicateur nombre salariés
+        data={"methode_comptabilisation": "ETP", "nombre_salaries": 5},
+    )
+
+    assert not rapport_vsme.indicateur_est_volontaire(Indicateur.get_schema("C3-55"))
+
+
+@pytest.mark.parametrize("nombre_salaries, total", [(10, 0), (11, 2)])
+def test_indicateurs_volontaires_exclus_de_la_progression(
+    nombre_salaries, total, rapport_vsme
+):
+    rapport_vsme.indicateurs.create(
+        schema_id="B1-24-e-v",  # indicateur nombre salariés
+        data={"methode_comptabilisation": "ETP", "nombre_salaries": nombre_salaries},
+    )
+
+    progression = rapport_vsme.progression_par_exigence(
+        EXIGENCES_DE_PUBLICATION["B6"]  # B6-35 et B6-36 sont volontaires
+    )
+
+    assert progression["total"] == total

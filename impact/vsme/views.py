@@ -217,6 +217,7 @@ def exigence_de_publication_vsme(request, rapport_vsme, exigence_de_publication_
             id=id,
             est_complete=id in indicateurs_completes,
             est_applicable=id in indicateurs_applicables,
+            est_volontaire=rapport_vsme.indicateur_est_volontaire(indicateur),
         )
         for id, indicateur in exigence_de_publication_schema.items()
     ]

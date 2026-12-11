@@ -64,6 +64,7 @@
             }
         ],
         "si_pertinent": "Il n'y a pas d'incidents avérés liés aux droits de l’homme au sein de son personnel",
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "A4"
         }
@@ -86,6 +87,7 @@
             }
         ],
         "si_pertinent": "L'entreprise n'a pas connaissance d’incidents avérés impliquant des travailleurs de la chaîne de valeur, des communautés affectées, des consommateurs ou des utilisateurs finaux",
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "G4"
         }

@@ -15,6 +15,7 @@
                 }
             }
         ],
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "A4"
         }
@@ -35,6 +36,7 @@
                 }
             }
         ],
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "B4"
         }
@@ -56,6 +58,7 @@
                 }
             }
         ],
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "C4"
         }
@@ -76,6 +79,7 @@
                 }
             }
         ],
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "D4"
         }
