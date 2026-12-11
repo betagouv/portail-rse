@@ -29,6 +29,7 @@
                 }
             }
         ],
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "A4"
         }
@@ -52,6 +53,7 @@
             }
         ],
         "si_pertinent": "Les processus de production de l'entreprise n'entraînent pas une consommation d'eau importante",
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "C4"
         }

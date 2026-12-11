@@ -149,6 +149,30 @@ def test_exigence_de_publication_vsme_avec_utilisateur_authentifie(
     )
 
 
+@pytest.mark.parametrize(
+    "nombre_salaries, statut_attendu, statut_absent",
+    [(10, "VOLONTAIRE", "À COMPLÉTER"), (11, "À COMPLÉTER", "VOLONTAIRE")],
+)
+def test_exigence_de_publication_vsme_statut_volontaire_si_10_salaries_ou_moins(
+    nombre_salaries, statut_attendu, statut_absent, client, alice, rapport_vsme
+):
+    rapport_vsme.indicateurs.create(
+        schema_id="B1-24-e-v",  # indicateur nombre salariés
+        data={"methode_comptabilisation": "ETP", "nombre_salaries": nombre_salaries},
+    )
+    client.force_login(alice)
+
+    url = EXIGENCE_DE_PUBLICATION_URL.format(
+        vsme_id=rapport_vsme.id,
+        exigence_de_publication_code="B6",  # B6-35 et B6-36 sont volontaires
+    )
+    response = client.get(url)
+
+    content = response.content.decode()
+    assert statut_attendu in content
+    assert statut_absent not in content
+
+
 @pytest.mark.parametrize("exigence_de_publication", EXIGENCES_DE_PUBLICATION.values())
 def test_exigence_de_publication_vsme_avec_exercice_ne_correspondant_pas_a_une_annee_civile(
     exigence_de_publication, client, alice, rapport_vsme

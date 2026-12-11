@@ -413,6 +413,14 @@ class RapportVSME(TimestampedModel):
                     return (False, explication_non_applicable)
         return (True, "")
 
+    def indicateur_est_volontaire(self, indicateur_schema) -> bool:
+        nombre_salaries = self.nombre_salaries
+        return (
+            nombre_salaries is not None
+            and nombre_salaries <= 10
+            and indicateur_schema.get("volontaire_10_salaries_ou_moins", False)
+        )
+
     def indicateurs_completes_par_exigence(self, exigence_de_publication):
         return [
             schema_id
@@ -425,7 +433,12 @@ class RapportVSME(TimestampedModel):
         return list(self._indicateurs_par_schema_id)
 
     def progression_par_exigence(self, exigence_de_publication):
-        indicateur_schema_ids = set(exigence_de_publication.indicateur_schema_ids())
+        exigence_de_publication_schema = exigence_de_publication.load_json_schema()
+        indicateur_schema_ids = {
+            schema_id
+            for schema_id, indicateur_schema in exigence_de_publication_schema.items()
+            if not self.indicateur_est_volontaire(indicateur_schema)
+        }
         indicateurs_applicables = indicateur_schema_ids.intersection(
             set(self.indicateurs_applicables)
         )

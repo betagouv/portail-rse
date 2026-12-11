@@ -60,6 +60,8 @@
                                                         <p class="fr-badge fr-badge--brown-cafe-creme">NON APPLICABLE</p>
                                                     {% elif indicateur.est_complete %}
                                                         <p class="fr-badge fr-badge--success fr-badge--no-icon">COMPLÉTÉ</p>
+                                                    {% elif indicateur.est_volontaire %}
+                                                        <p class="fr-badge fr-badge--info" title="Cet indicateur est d'application volontaire pour les entreprises de 10 salariés ou moins">VOLONTAIRE</p>
                                                     {% else %}
                                                         <p class="fr-badge">À COMPLÉTER</p>
                                                     {% endif %}

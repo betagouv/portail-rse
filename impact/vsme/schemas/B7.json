@@ -16,6 +16,7 @@
             }
         ],
         "si_pertinent": "L'entreprise n'applique pas de principe de l'économie circulaire",
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "A4"
         }
@@ -159,6 +160,7 @@
             }
         ],
         "si_pertinent": "L'entreprise ne produit que des déchets ménagers",
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "B4"
         }
@@ -215,6 +217,7 @@
             }
         ],
         "si_pertinent": "L’entreprise n'exerce pas d'activité dans un secteur utilisant des flux de matières importants (fabrication, construction, emballage ou autres)",
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "H4"
         }

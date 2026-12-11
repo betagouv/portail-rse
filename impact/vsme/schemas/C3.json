@@ -121,6 +121,7 @@
             }
         ],
         "si_pertinent": "L'entreprise n'a pas fixé des cibles de réduction des émissions de GES",
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "A4"
         }
@@ -292,6 +293,7 @@
             }
         ],
         "si_pertinent": "L'entreprise n'a pas fixé des cibles de réduction des émissions de GES pour le scope 3",
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "I4"
         }

@@ -66,6 +66,7 @@
             }
         ],
         "si_pertinent": "L'entreprise n'a pas recensé d'aléas ou d'événements liés au changement climatique entraînant des risques",
+        "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
             "cellule": "A4"
         }
