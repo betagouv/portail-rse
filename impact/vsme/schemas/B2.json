@@ -1,4 +1,44 @@
 {
+    "B2-26": {
+        "titre": "Déclaration des pratiques et politiques de durabilité",
+        "description": "Indiquez les pratiques, politiques et initiatives futures mises en place en vue de la transition vers une économie plus durable et celles mises en place pour réduire les impacts négatifs et renforcer les impacts positifs de l’entreprise sur la population et l’environnement, afin de contribuer à une économie plus durable.",
+        "ancre": "declaration-durabilite",
+        "champs": [
+            {
+                "id": "declaration_durabilite",
+                "label": "Déclaration des pratiques et politiques de durabilité",
+                "description": "Mettez-vous en œuvre des pratiques/politiques – ou envisagez-vous de mettre en œuvre des initiatives – en matière de durabilité touchant aux questions suivantes ? Sont-elles accessibles au public ? Des cibles ont-elles été fixées pour ces politiques ?",
+                "type": "tableau_lignes_fixes",
+                "colonnes": [
+                    {
+                        "id": "pratiques",
+                        "label": "Des pratiques/politiques sont mises en œuvre ou envisagées",
+                        "type": "choix_binaire_radio"
+                    },
+                    {
+                        "id": "accessibles",
+                        "label": "Elles sont accessibles au public",
+                        "type": "choix_binaire_radio"
+                    },
+                    {
+                        "id": "cibles",
+                        "label": "Des cibles ont été fixées",
+                        "type": "choix_binaire_radio"
+                    }
+                ],
+                "lignes": "THEMATIQUES_DURABILITE",
+                "export_pptx": {
+                    "diapo": "B2-pratiques",
+                    "shape": "Table 5",
+                    "diapo_non_pertinent": "B2-pratiques-non-pertinent"
+                }
+            }
+        ],
+        "si_pertinent": true,
+        "export_xlsx": {
+            "cellule": "B5"
+        }
+    },
     "B2-26-p1": {
         "titre": "Participation effective à la gouvernance",
         "description": "Indiquer la mesure dans laquelle les travailleurs, les utilisateurs ou d’autres parties ou communautés intéressées participent effectivement à la gouvernance.",
@@ -63,46 +103,6 @@
         "si_pertinent": true,
         "export_xlsx": {
             "cellule": "G4"
-        }
-    },
-    "B2-26": {
-        "titre": "Déclaration des pratiques et politiques de durabilité",
-        "description": "Indiquez les pratiques, politiques et initiatives futures mises en place en vue de la transition vers une économie plus durable et celles mises en place pour réduire les impacts négatifs et renforcer les impacts positifs de l’entreprise sur la population et l’environnement, afin de contribuer à une économie plus durable.",
-        "ancre": "declaration-durabilite",
-        "champs": [
-            {
-                "id": "declaration_durabilite",
-                "label": "Déclaration des pratiques et politiques de durabilité",
-                "description": "Mettez-vous en œuvre des pratiques/politiques – ou envisagez-vous de mettre en œuvre des initiatives – en matière de durabilité touchant aux questions suivantes ? Sont-elles accessibles au public ? Des cibles ont-elles été fixées pour ces politiques ?",
-                "type": "tableau_lignes_fixes",
-                "colonnes": [
-                    {
-                        "id": "pratiques",
-                        "label": "Des pratiques/politiques sont mises en œuvre ou envisagées",
-                        "type": "choix_binaire_radio"
-                    },
-                    {
-                        "id": "accessibles",
-                        "label": "Elles sont accessibles au public",
-                        "type": "choix_binaire_radio"
-                    },
-                    {
-                        "id": "cibles",
-                        "label": "Des cibles ont été fixées",
-                        "type": "choix_binaire_radio"
-                    }
-                ],
-                "lignes": "THEMATIQUES_DURABILITE",
-                "export_pptx": {
-                    "diapo": "B2-pratiques",
-                    "shape": "Table 5",
-                    "diapo_non_pertinent": "B2-pratiques-non-pertinent"
-                }
-            }
-        ],
-        "si_pertinent": true,
-        "export_xlsx": {
-            "cellule": "B5"
         }
     }
 }
