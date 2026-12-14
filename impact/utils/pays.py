@@ -4,6 +4,7 @@ from typing import Callable
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from stdnum.ch import uid
 from stdnum.eu import vat
 from stdnum.fr import siren
 from stdnum.ma import ice
@@ -574,6 +575,7 @@ CODES_PAYS_UNION_EUROPEENNE = {
 
 CODE_PAYS_FRANCE = "FRA"
 CODE_PAYS_MAROC = "MAR"
+CODE_PAYS_SUISSE = "CHE"
 
 
 def _valide_siren(identifiant):
@@ -603,6 +605,13 @@ def _valide_ice(identifiant):
     return ice.compact(identifiant)
 
 
+def _valide_ide(identifiant):
+    """Renvoie l'IDE (UID) suisse sous forme compacte ou lève une ValidationError"""
+    if not uid.is_valid(identifiant):
+        raise ValidationError("Le numéro IDE est invalide.")
+    return uid.compact(identifiant)
+
+
 @dataclass(frozen=True)
 class Pays:
     code: str
@@ -630,6 +639,7 @@ PAYS_DISPONIBLES = {
             if code != CODE_PAYS_FRANCE
         ),
         Pays(CODE_PAYS_MAROC, "ICE", "ICE", _valide_ice),
+        Pays(CODE_PAYS_SUISSE, "IDE", "IDE (UID)", _valide_ide),
     ]
 }
 
