@@ -36,7 +36,14 @@
         "champs": [
             {
                 "id": "omission_informations",
-                "label": "Exigences de publication dans lesquelles des informations ont été omises et utilisation du cas d'omission « informations dont la divulgation nuirait gravement à la position commerciale de l’entreprise »",
+                "label": "Information omises",
+                "type": "choix_multiple",
+                "choix": "CHOIX_EXIGENCE_DE_PUBLICATION",
+                "obligatoire": true
+            },
+            {
+                "id": "utilisation_omission_informations",
+                "label": "Utilisation du cas d'omission « informations dont la divulgation nuirait gravement à la position commerciale de l’entreprise »",
                 "type": "choix_multiple",
                 "choix": "CHOIX_EXIGENCE_DE_PUBLICATION",
                 "obligatoire": true
