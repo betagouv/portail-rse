@@ -34,7 +34,6 @@
                 }
             }
         ],
-        "si_pertinent": true,
         "export_xlsx": {
             "cellule": "B5"
         }
