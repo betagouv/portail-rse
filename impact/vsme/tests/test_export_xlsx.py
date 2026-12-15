@@ -562,9 +562,15 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B6(
     Indicateur.objects.create(
         rapport_vsme=rapport_vsme,
         schema_id="B6-35",
+        data={"total_prelevements_eau": 2222},
+    )
+    Indicateur.objects.create(
+        rapport_vsme=rapport_vsme,
+        schema_id="B6-36",
         data={
-            "total_prelevements_eau": 2222,
-            "total_prelevements_eau_sites_sensibles": 1111,
+            "non_pertinent": False,
+            "consommation_eau": 1111,
+            "consommation_eau_sites_sensibles": 333,
         },
     )
     client.force_login(alice)
@@ -580,6 +586,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B6(
     onglet = workbook["B6"]
     assert onglet["A4"].value == 2222
     assert onglet["B4"].value == 1111
+    assert onglet["C4"].value == 333
 
 
 def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B7(

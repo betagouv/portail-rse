@@ -15,18 +15,6 @@
                     "diapo": "B6-prelevements",
                     "shape": "Rounded Rectangle 13"
                 }
-            },
-            {
-                "id": "total_prelevements_eau_sites_sensibles",
-                "label": "Total des prélèvement d’eau sur les sites situés dans les zones soumises à un stress hydrique élevé",
-                "description": "Unité : m³",
-                "type": "nombre_decimal",
-                "unité": "m3",
-                "obligatoire": true,
-                "export_pptx": {
-                    "diapo": "B6-prelevements",
-                    "shape": "Rounded Rectangle 14"
-                }
             }
         ],
         "volontaire_10_salaries_ou_moins": true,
@@ -50,12 +38,20 @@
                     "diapo": "B6-prelevements",
                     "shape": "Rounded Rectangle 15"
                 }
+            },
+            {
+                "id": "consommation_eau_sites_sensibles",
+                "label": "Consommation d’eau sur les sites situés dans les zones soumises à un stress hydrique élevé",
+                "description": "Unité : m³",
+                "type": "nombre_decimal",
+                "unité": "m3",
+                "obligatoire": true
             }
         ],
         "si_pertinent": "Les processus de production de l'entreprise n'entraînent pas une consommation d'eau importante",
         "volontaire_10_salaries_ou_moins": true,
         "export_xlsx": {
-            "cellule": "C4"
+            "cellule": "B4"
         }
     }
 }
