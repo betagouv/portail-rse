@@ -34,3 +34,39 @@ def test_supprime_B2_26_non_pertinent(entreprise_factory, alice):
         pertinent,
         sans_marqueur,
     }
+
+
+def test_convertit_B7_38_ab_en_pourcentage(entreprise_factory, alice):
+    migration = import_module("vsme.migrations.0005_convertit_B7_38_ab_en_pourcentage")
+    rapport = RapportVSME.objects.create(
+        entreprise=entreprise_factory(utilisateur=alice), annee=2025
+    )
+    indicateur = Indicateur.objects.create(
+        rapport_vsme=rapport,
+        schema_id="B7-38-ab",
+        data={
+            "gestion_dechets": [
+                {
+                    "total_dechets": total,
+                    "recyclage_ou_reutilisation": recycles,
+                    "elimines": elimines,
+                }
+                for total, recycles, elimines in (
+                    ("5", "1", "4"),
+                    ("6", "4", "2"),
+                    ("0", "0", "0"),
+                    ("", "", ""),
+                )
+            ],
+        },
+    )
+
+    migration.convertit_B7_38_ab_en_pourcentage(apps, None)
+
+    indicateur.refresh_from_db()
+    assert [tuple(dechet.values()) for dechet in indicateur._data["gestion_dechets"]] == [
+        ("5", "20.00", "80.00"),
+        ("6", "66.67", "33.33"),
+        ("0", "0", "0"),
+        ("", "", ""),
+    ]

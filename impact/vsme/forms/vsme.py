@@ -614,18 +614,14 @@ def calculate_formset_extra_validators(field_id, rapport_vsme):
 
 def dechets_total_validator(forms):
     for form in forms:
-        total_dechets = form.cleaned_data.get("total_dechets")
         recyclage_ou_reutilisation = form.cleaned_data.get("recyclage_ou_reutilisation")
         elimines = form.cleaned_data.get("elimines")
-        if (
-            total_dechets is not None
-            and recyclage_ou_reutilisation is not None
-            and elimines is not None
-        ):
-            if total_dechets != recyclage_ou_reutilisation + elimines:
-                form.add_error("total_dechets", "Total invalide")
+        if recyclage_ou_reutilisation is not None and elimines is not None:
+            if recyclage_ou_reutilisation + elimines != 100:
+                form.add_error("recyclage_ou_reutilisation", "Pourcentage invalide")
+                form.add_error("elimines", "Pourcentage invalide")
                 raise ValidationError(
-                    "Le total des déchets produits doit être égal à la somme des déchets recyclés et éliminés"
+                    "La somme des pourcentages de déchets recyclés et éliminés doit être égale à 100 %"
                 )
 
 

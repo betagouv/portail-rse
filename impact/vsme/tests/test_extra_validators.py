@@ -73,9 +73,9 @@ def test_succes_vérification_total_dechets_produit(client, rapport_vsme):
         "gestion_dechets-0-dechet": "01",
         "gestion_dechets-0-dangereux": True,
         "gestion_dechets-0-total_dechets": "3",
-        "gestion_dechets-0-recyclage_ou_reutilisation": "1",
-        "gestion_dechets-0-elimines": "2",
-        # somme recyclage et elimines égale à total_dechets
+        "gestion_dechets-0-recyclage_ou_reutilisation": "40",
+        "gestion_dechets-0-elimines": "60",
+        # somme recyclage et elimines égale à 100 %
     }
     multiform = multiform_class(data)
     assert multiform.is_valid()
@@ -93,15 +93,15 @@ def test_échec_vérification_total_dechets_produit(client, rapport_vsme):
         "gestion_dechets-0-dechet": "01",
         "gestion_dechets-0-dangereux": True,
         "gestion_dechets-0-total_dechets": "3",
-        "gestion_dechets-0-recyclage_ou_reutilisation": "1",
-        "gestion_dechets-0-elimines": "4",
-        # somme recyclage et elimines différente de total_dechets
+        "gestion_dechets-0-recyclage_ou_reutilisation": "40",
+        "gestion_dechets-0-elimines": "70",
+        # somme recyclage et elimines différente de 100 %
     }
     multiform = multiform_class(data)
 
     assert not multiform.is_valid()
     assert multiform.forms[1].non_form_errors() == [
-        "Le total des déchets produits doit être égal à la somme des déchets recyclés et éliminés"
+        "La somme des pourcentages de déchets recyclés et éliminés doit être égale à 100 %"
     ]
 
 
@@ -120,9 +120,9 @@ def test_vérification_total_dechets_produit_non_bloquant_quand_non_pertinent(
         "gestion_dechets-0-dechet": "01",
         "gestion_dechets-0-dangereux": True,
         "gestion_dechets-0-total_dechets": "3",
-        "gestion_dechets-0-recyclage_ou_reutilisation": "1",
-        "gestion_dechets-0-elimines": "4",
-        # somme recyclage et elimines différente de total_dechets
+        "gestion_dechets-0-recyclage_ou_reutilisation": "40",
+        "gestion_dechets-0-elimines": "70",
+        # somme recyclage et elimines différente de 100 %
     }
     multiform = multiform_class(data)
 
@@ -143,9 +143,9 @@ def test_succes_vérification_total_dechets_produit_nombres_decimaux(
         "gestion_dechets-0-dechet": "01",
         "gestion_dechets-0-dangereux": True,
         "gestion_dechets-0-total_dechets": "92.13",
-        "gestion_dechets-0-recyclage_ou_reutilisation": "0.84",
+        "gestion_dechets-0-recyclage_ou_reutilisation": "8.71",
         "gestion_dechets-0-elimines": "91.29",
-        # somme recyclage et elimines égale à total_dechets sauf si les nombres sont de type float
+        # somme recyclage et elimines égale à 100 %
     }
     multiform = multiform_class(data)
     assert multiform.is_valid()

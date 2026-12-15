@@ -23,7 +23,7 @@
     },
     "B7-38-ab": {
         "titre": "Gestion des déchets",
-        "description": "Si l’entreprise ne produit pas exclusivement des déchets ménagers, elle publie le poids total des déchets produits en distinguant entre produits dangereux et non dangereux, ainsi que la proportion des déchets redirigés vers le recyclage ou à la réutilisation.",
+        "description": "Si l’entreprise ne produit pas exclusivement des déchets ménagers, elle publie le poids total des déchets produits en distinguant entre produits dangereux et non dangereux, ainsi que la proportion des déchets redirigés vers le recyclage ou la réutilisation.",
         "ancre": "gestion_dechets",
         "champs": [
             {
@@ -139,14 +139,14 @@
                     {
                         "id": "recyclage_ou_reutilisation",
                         "label": "Dont déchets orientés vers le recyclage ou la réutilisation",
-                        "description": "Unité : tonnes",
+                        "description": "Unité : %",
                         "type": "nombre_decimal",
                         "obligatoire": true
                     },
                     {
                         "id": "elimines",
                         "label": "Dont déchets éliminés",
-                        "description": "Unité : tonnes",
+                        "description": "Unité : %",
                         "type": "nombre_decimal",
                         "obligatoire": true
                     }
