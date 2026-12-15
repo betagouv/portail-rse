@@ -53,6 +53,11 @@
 
                                     <tbody>
                                         {% for indicateur in indicateurs %}
+                                            {% if indicateur.id == "B2-26-p1" %}
+                                                <tr>
+                                                    <td colspan="3">Informations si l’entreprise est une coopérative :</td>
+                                                </tr>
+                                            {% endif %}
                                             <tr>
                                                 <td class="fr-cell--multiline">{{ indicateur.titre }}</td>
                                                 <td>
