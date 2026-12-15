@@ -44,7 +44,7 @@ class VSMEReglementation(Reglementation):
                     "annee": date.today().year - 1,
                 },
             ),
-            "Remplir mes indicateurs VS (ex-VSME)",
+            "Remplir mes indicateurs VS",
         )
 
         secondary_actions = [
@@ -56,7 +56,7 @@ class VSMEReglementation(Reglementation):
                         "etape": "introduction",
                     },
                 ),
-                "Découvrir la démarche VS (ex-VSME)",
+                "Découvrir la démarche VS",
             )
         ]
 
