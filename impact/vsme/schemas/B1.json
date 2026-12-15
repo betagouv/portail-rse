@@ -103,7 +103,7 @@
                     },
                     {
                         "id": "adresse",
-                        "label": "Adresse légale",
+                        "label": "Adresse du siège social",
                         "type": "texte",
                         "obligatoire": true
                     },
