@@ -1,5 +1,6 @@
 import pytest
 
+from vsme.forms.vsme import calculate_choices
 from vsme.forms.vsme import create_multiform_from_schema
 
 CHAMP_NOM = {
@@ -558,3 +559,19 @@ def test_multiform_champ_avec_valeur_par_défaut(rapport_vsme):
     Form = multiform_class.Forms[0]
     assert Form.base_fields["chiffre_affaires_tabac"].initial == 0
     assert Form.base_fields["chiffre_affaires_tabac"].required
+
+
+def test_choix_sites_affiche_le_nom_du_site_et_le_pays(rapport_vsme):
+    rapport_vsme.indicateurs.create(
+        schema_id="B1-24-e-vii",
+        data={
+            "sites": [
+                {"id_site": 1, "nom_site": "Usine", "pays": "ALB"},
+                {"id_site": 2, "nom_site": "Bureaux", "pays": "FRA"},
+            ]
+        },
+    )
+
+    choix = calculate_choices("CHOIX_SITES", rapport_vsme)
+
+    assert list(choix) == [(1, "Usine - ALBANIE"), (2, "Bureaux - FRANCE")]

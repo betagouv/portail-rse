@@ -5,45 +5,23 @@
         "ancre": "sites_zones_sensibles",
         "champs": [
             {
-                "id": "unite_superficie",
-                "label": "Unité",
-                "description": "Unité utilisée pour le calcul de superficie des sites (ha ou m²)",
-                "type": "choix_unique",
-                "choix": [
-                    {
-                        "id": "ha",
-                        "label": "hectares (ha)"
-                    },
-                    {
-                        "id": "m2",
-                        "label": "mètres carrés (m²)"
-                    }
-                ],
-                "export_pptx": {
-                    "diapo": "B5-surface",
-                    "shape": "Rounded Rectangle 16"
-                }
-            },
-            {
                 "id": "sites_zones_sensibles",
                 "label": "Sites situés dans les zones sensibles",
                 "type": "tableau",
                 "colonnes": [
                     {
                         "id": "id_site",
-                        "label": "Site",
-                        "description": "Identifiant du site renseigné dans B1",
+                        "label": "Localisation",
+                        "description": "Site renseigné dans B1",
                         "type": "choix_unique",
                         "type_choix": "nombre_entier",
                         "choix": "CHOIX_SITES",
                         "obligatoire": true
                     },
                     {
-                        "id": "superficie",
-                        "label": "Superficie",
-                        "description": "Surface totale du site (unité sélectionnée précédemment)",
-                        "type": "nombre_decimal",
-                        "obligatoire": true
+                        "id": "nom_zone_sensible",
+                        "label": "Zone sensible sur le plan de la biodiversité (nom)",
+                        "type": "texte"
                     },
                     {
                         "id": "dans_zone_sensible",

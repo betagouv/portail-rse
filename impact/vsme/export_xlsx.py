@@ -108,6 +108,9 @@ def _export_tableau(champ, data, cellule_depart: Cell) -> Cell:
     colonnes_ids = [colonne["id"] for colonne in colonnes]
     for offset_ligne, data_ligne in enumerate(data):
         for id_colonne, data_cellule in data_ligne.items():
+            if id_colonne not in colonnes_ids:
+                # donnée enregistrée avant la suppression de la colonne dans le schéma
+                continue
             offset_colonne = colonnes_ids.index(id_colonne)
             _export_champ(
                 colonnes[offset_colonne],

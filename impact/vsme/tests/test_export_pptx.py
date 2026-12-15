@@ -290,6 +290,41 @@ def test_export_pptx_d_un_champ_tableau(entreprise_factory, alice):
             assert paragraph.font.size == Pt(10)
 
 
+def test_export_pptx_B5_enregistré_avec_l_ancien_schéma(entreprise_factory, alice):
+    entreprise = entreprise_factory(utilisateur=alice)
+    rapport_vsme = RapportVSME.objects.create(entreprise=entreprise, annee=2026)
+    indicateur = Indicateur(
+        rapport_vsme=rapport_vsme,
+        schema_id="B5-33",
+        data={
+            "non_pertinent": False,
+            "unite_superficie": "ha",
+            "sites_zones_sensibles": [
+                {
+                    "id_site": 1,
+                    "superficie": "2",
+                    "dans_zone_sensible": True,
+                    "proximite_zone_sensible": False,
+                }
+            ],
+        },
+    )
+    chemin_pptx = Path(settings.BASE_DIR, "vsme/exports/vsme.pptx")
+    presentation = Presentation(chemin_pptx)
+
+    export_indicateurs([indicateur], presentation)
+
+    tableau = find_shape(
+        find_slide(presentation, "B5-surface").shapes, "Table 4"
+    ).table
+    assert [tableau.cell(1, colonne).text for colonne in range(4)] == [
+        "1",
+        "",
+        "OUI",
+        "NON",
+    ]
+
+
 def test_export_pptx_d_un_champ_tableau_à_lignes_fixes_avec_choix_binaire_radio(
     entreprise_factory, alice
 ):

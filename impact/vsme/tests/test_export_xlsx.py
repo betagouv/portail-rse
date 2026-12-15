@@ -516,14 +516,20 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B5(
         schema_id="B5-33",
         data={
             "non_pertinent": False,
-            "unite_superficie": "m2",
             "sites_zones_sensibles": [
                 {
                     "id_site": "1",
-                    "superficie": 999.0,
+                    "nom_zone_sensible": "Forêt",
                     "dans_zone_sensible": True,
                     "proximite_zone_sensible": True,
-                }
+                },
+                {
+                    # ligne enregistrée avec l'ancien schéma
+                    "id_site": "1",
+                    "superficie": 999.0,
+                    "dans_zone_sensible": True,
+                    "proximite_zone_sensible": False,
+                },
             ],
         },
     )
@@ -538,11 +544,14 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B5(
     )
     workbook = load_workbook(filename=BytesIO(response.content))
     onglet = workbook["B5"]
-    assert onglet["A4"].value == "mètres carrés (m²)"
-    assert onglet["B4"].value == "1"
-    assert onglet["C4"].value == 999.0
+    assert onglet["A4"].value == "1"
+    assert onglet["B4"].value == "Forêt"
+    assert onglet["C4"].value == "OUI"
     assert onglet["D4"].value == "OUI"
-    assert onglet["E4"].value == "OUI"
+    assert onglet["A5"].value == "1"
+    assert onglet["B5"].value is None
+    assert onglet["C5"].value == "OUI"
+    assert onglet["D5"].value == "NON"
 
 
 def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B6(

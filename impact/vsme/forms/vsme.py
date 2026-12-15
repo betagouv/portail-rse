@@ -545,7 +545,10 @@ def calculate_choices(choix, rapport_vsme):
                     schema_id=indicateur_sites
                 ).data.get("sites", [])
                 choices = (
-                    (site["id_site"], f"{site['id_site']} - {site['nom_site']}")
+                    (
+                        site["id_site"],
+                        f"{site['nom_site']} - {CODES_PAYS_ISO_3166_1[site['pays']]}",
+                    )
                     for site in sites
                 )
             except ObjectDoesNotExist:
