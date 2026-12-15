@@ -1,13 +1,14 @@
-@startuml Portail_RSE
+@startuml
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
 title Portail RSE - Infrastructure technique
 
-Container_Boundary(mb, "analytics") {
-    Container(mbapp, "stats.portail-rse.beta.gouv.fr", "metabase", "Tableaux de bord bizdev et reporting")
-    ContainerDb(db2, "DB", "Postgresql", "Base de données analytics")
-    Rel_R(mbapp,db2, "lit / écrit")
+Container_Boundary(mb, "intermédiaire analytics") {
+    ContainerDb(db2, "DB portail-rse-metabase-production-data", "ressource dédiée Postgresql", "Base de données analytics")
 }
+
+System_Ext(analyticsext, "Metabase LES", "Tableaux de bord bizdev et reporting")
+Rel_R(analyticsext, db2, "lit")
 
 Container_Boundary(app, "app principale") {
     Container(django, "app.portail-rse.beta.gouv.fr", "app Django", "Permet aux entreprises connectées de saisir et valider leurs obligations RSE")
@@ -17,7 +18,7 @@ Container_Boundary(app, "app principale") {
 
 Rel_L(django ,mb, "envoie des données")
 
-Container_Boundary(ia, "annalyse IA") {
+Container_Boundary(ia, "analyse IA") {
     Container(ia_app, "ia.portail-rse.beta.gouv.fr", "flask celery", "Analyse des documents des entreprises via IA")
 }
 
@@ -56,6 +57,5 @@ Rel(ia_app, hf, "utilise")
 System_Ext(matomo, "Matomo", "Stats visites/traffic")
 Rel(django, matomo, "envoi des données")
 Rel(sfapp, matomo, "envoi des données")
-
 
 @enduml
