@@ -217,7 +217,7 @@ EXIGENCES_DE_PUBLICATION = {
     ),
     "C8": ExigenceDePublication(
         "C8",
-        "Recettes de certains secteurs",
+        "Chiffre d'affaires provenant de certaines activités",
         Categorie.GOUVERNANCE,
         "https://portail-rse.beta.gouv.fr/vsme/c8-chiffre-daffaires-de-certains-secteurs-et-exclusion-des-indices-de-reference-de-lunion/",
     ),
