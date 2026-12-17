@@ -1,6 +1,6 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
-from typing import Callable
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
@@ -644,5 +644,7 @@ PAYS_DISPONIBLES = {
 }
 
 CHOIX_PAYS_DISPONIBLES = [
-    (code, nom) for code, nom in CODES_PAYS_ISO_3166_1.items() if code in PAYS_DISPONIBLES
+    (code, nom)
+    for code, nom in CODES_PAYS_ISO_3166_1.items()
+    if code in PAYS_DISPONIBLES
 ]
