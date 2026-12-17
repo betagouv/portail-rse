@@ -9,5 +9,5 @@ def absolute_url(context, view_name, *args, **kwargs):
     try:
         request = context["request"]
         return request.build_absolute_uri(reverse(view_name, args=args, kwargs=kwargs))
-    except KeyError as e:
+    except KeyError:
         return ""

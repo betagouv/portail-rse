@@ -16,7 +16,7 @@ class Command(BaseCommand):
                 try:
                     maj(entreprise)
                     print(f"OK: {entreprise.siren} {entreprise.denomination}")
-                except api.exceptions.TooManyRequestError as e:
+                except api.exceptions.TooManyRequestError:
                     time.sleep(1)
                     maj(entreprise)
                     print(f"OK (2): {entreprise.siren} {entreprise.denomination}")
