@@ -115,7 +115,7 @@ class AnalyseIA(TimestampedModel):
     def nombre_d_informations(self):
         """analyse v2 uniquement"""
         if self.resultat_json_v2:
-            return sum((len(infos) for infos in self.resultat_json_v2.values()))
+            return sum(len(infos) for infos in self.resultat_json_v2.values())
         else:
             return 0
 

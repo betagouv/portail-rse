@@ -764,7 +764,7 @@ def _esrs_materiel_a_supprimer(csrd: RapportCSRD, materiel: bool):
 
     if materiel:
         enjeux_materiels = csrd.enjeux.materiels()
-        esrs_materiels = set((enjeu.esrs for enjeu in enjeux_materiels))
+        esrs_materiels = set(enjeu.esrs for enjeu in enjeux_materiels)
         esrs_a_supprimer = tous_les_esrs - esrs_materiels
         esrs_a_supprimer.discard("ESRS_2")
     else:
@@ -772,7 +772,7 @@ def _esrs_materiel_a_supprimer(csrd: RapportCSRD, materiel: bool):
         enjeux_non_materiels = csrd.enjeux.filter(
             Q(materiel=False) | Q(selection=False)
         )
-        esrs_non_materiels = set((enjeu.esrs for enjeu in enjeux_non_materiels))
+        esrs_non_materiels = set(enjeu.esrs for enjeu in enjeux_non_materiels)
         # pour les enjeux non-matériels, ESRS_2 et ESRS_2_MDR sont à supprimer
         esrs_a_supprimer = tous_les_esrs - esrs_non_materiels
         esrs_a_supprimer |= {"ESRS2_MDR", "ESRS_2"}
