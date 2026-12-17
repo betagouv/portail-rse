@@ -70,3 +70,30 @@ def test_convertit_B7_38_ab_en_pourcentage(entreprise_factory, alice):
         ("0", "0", "0"),
         ("", "", ""),
     ]
+
+
+def test_deplace_B8_40_vers_C5_40(entreprise_factory, alice):
+    migration = import_module("vsme.migrations.0006_deplace_B8_40_vers_C5_40")
+    entreprise = entreprise_factory(utilisateur=alice)
+    pertinent, non_pertinent, vide = [
+        Indicateur.objects.create(
+            rapport_vsme=RapportVSME.objects.create(entreprise=entreprise, annee=annee),
+            schema_id="B8-40",
+        )
+        for annee in (2024, 2025, 2026)
+    ]
+    for indicateur, data in (
+        (pertinent, {"non_pertinent": False, "taux_rotation_personnel": "12.5"}),
+        (non_pertinent, {"non_pertinent": True, "taux_rotation_personnel": "98"}),
+        (vide, {}),
+    ):
+        Indicateur.objects.filter(pk=indicateur.pk).update(_data=data)
+
+    migration.deplace_B8_40_vers_C5_40(apps, None)
+
+    for indicateur in (pertinent, non_pertinent, vide):
+        indicateur.refresh_from_db()
+    assert pertinent.schema_id == "C5-40"
+    assert pertinent.data["taux_rotation_personnel"] == 12.5
+    assert non_pertinent.schema_id == "B8-40"
+    assert vide.schema_id == "B8-40"

@@ -395,7 +395,10 @@ class RapportVSME(TimestampedModel):
                     )
                     explication_non_applicable = f"l'entreprise n'a pas déclaré de pratiques, politiques ou initiatives futures en matière de durabilité dans <a class='fr-link' href='{B2_url}' target='_blank' rel='noopener external'>l'indicateur « Déclaration des pratiques et politiques de durabilité » de B2</a>"
                     return (False, explication_non_applicable)
-            case ["C5", _]:  # indicateurs supplémentaires des effectifs
+            case [
+                "C5",
+                "59" | "60",
+            ]:  # indicateurs supplémentaires des effectifs (sauf taux de rotation)
                 nombre_salaries = self.nombre_salaries
                 if nombre_salaries is not None and nombre_salaries < 50:
                     B1_url = reverse(

@@ -675,6 +675,11 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B9(
         schema_id="B9-41a",
         data={"nombre_accidents_travail": 55, "taux_accidents_travail": 12.3},
     )
+    Indicateur.objects.create(
+        rapport_vsme=rapport_vsme,
+        schema_id="B9-41b",
+        data={"deces_accidents_travail": 2, "deces_maladies_professionnelles": 1},
+    )
     client.force_login(alice)
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
@@ -688,6 +693,8 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B9(
     onglet = workbook["B9"]
     assert onglet["A4"].value == 55
     assert onglet["B4"].value == 12.3
+    assert onglet["C4"].value == 2
+    assert onglet["D4"].value == 1
 
 
 def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B10(
@@ -988,6 +995,9 @@ def test_telechargement_d_un_rapport_vsme_C4(client, rapport_vsme, alice):
 
 def test_telechargement_d_un_rapport_vsme_C5(client, rapport_vsme, alice):
     rapport_vsme.indicateurs.create(
+        schema_id="C5-40", data={"taux_rotation_personnel": Decimal("12.5")}
+    )
+    rapport_vsme.indicateurs.create(
         schema_id="C5-59",
         data={
             "nombre_hommes_parmi_encadrement": Decimal("10.0"),
@@ -999,6 +1009,7 @@ def test_telechargement_d_un_rapport_vsme_C5(client, rapport_vsme, alice):
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
     workbook = load_workbook(filename=BytesIO(response.content))
     onglet = workbook["C5"]
+    assert onglet["A4"].value == 12.5
     assert onglet["B4"].value == 10
     assert onglet["C4"].value == 1.5
     assert onglet["D4"].value == 0.15  # ratio femmes/hommes calculé automatiquement

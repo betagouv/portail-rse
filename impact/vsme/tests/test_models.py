@@ -208,6 +208,26 @@ def test_applicabilité_indicateurs_C5_si_50_salariés_ou_plus(
     assert "l'entreprise a sélectionné uniquement le module de base" in explication
 
 
+@pytest.mark.parametrize(
+    "nombre_salaries, est_volontaire", [(10, True), (11, False), (50, False)]
+)
+def test_taux_de_rotation_applicable_quel_que_soit_le_nombre_de_salariés(
+    nombre_salaries, est_volontaire, rapport_vsme
+):
+    rapport_vsme.indicateurs.create(
+        schema_id="B1-24-e-v",  # indicateur nombre salariés
+        data={"methode_comptabilisation": "ETP", "nombre_salaries": nombre_salaries},
+    )
+
+    est_applicable, _ = rapport_vsme.indicateur_est_applicable("C5-40")
+
+    assert est_applicable
+    assert (
+        rapport_vsme.indicateur_est_volontaire(Indicateur.get_schema("C5-40"))
+        is est_volontaire
+    )
+
+
 def test_acces_au_schema_d_un_indicateur(rapport_vsme):
     indicateur = rapport_vsme.indicateurs.create(
         schema_id="B1-24-a",  # indicateur base

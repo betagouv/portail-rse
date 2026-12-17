@@ -1,4 +1,23 @@
 {
+    "C5-40": {
+        "titre": "Taux de rotation du personnel",
+        "description": "Indiquer le taux de rotation du personnel pour la période de référence.",
+        "ancre": "taux_rotation_personnel",
+        "champs": [
+            {
+                "id": "taux_rotation_personnel",
+                "label": "Taux de rotation du personnel",
+                "description": "Unité : %",
+                "type": "nombre_decimal",
+                "unité": "%",
+                "obligatoire": true
+            }
+        ],
+        "volontaire_10_salaries_ou_moins": true,
+        "export_xlsx": {
+            "cellule": "A4"
+        }
+    },
     "C5-59": {
         "titre": "Ratio femmes/hommes au niveau de l'encadrement",
         "description": "Indiquer le ratio de femmes par rapport aux hommes au niveau de l’encadrement pour la période de référence.",
