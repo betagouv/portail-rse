@@ -150,7 +150,11 @@
                         "type": "nombre_decimal",
                         "calculé": true
                     }
-                ]
+                ],
+                "export_pptx": {
+                    "diapo": "B3-consommation",
+                    "shape": "Table 14"
+                }
             },
             {
                 "id": "consommation_energie_autres_combustibles",
@@ -224,8 +228,8 @@
                     }
                 ],
                 "export_pptx": {
-                    "diapo": "B3-consommation",
-                    "shape": "Table 14"
+                    "diapo": "B3-scope1et2",
+                    "shape": "B3-29-p2-total"
                 }
             }
         ],
@@ -273,7 +277,7 @@
                     }
                 ],
                 "export_pptx": {
-                    "diapo": "B3-consommation",
+                    "diapo": "B3-scope1et2",
                     "shape": "Table 18"
                 }
             }

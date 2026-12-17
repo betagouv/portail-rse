@@ -45,7 +45,11 @@
                 "description": "Unité : m³",
                 "type": "nombre_decimal",
                 "unité": "m3",
-                "obligatoire": true
+                "obligatoire": true,
+                "export_pptx": {
+                    "diapo": "B6-prelevements",
+                    "shape": "B6-36-sites-sensibles"
+                }
             }
         ],
         "si_pertinent": "Les processus de production de l'entreprise n'entraînent pas une consommation d'eau importante",

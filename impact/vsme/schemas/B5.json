@@ -38,6 +38,7 @@
                 "export_pptx": {
                     "diapo": "B5-surface",
                     "shape": "Table 4",
+                    "nombre_lignes_titre": 2,
                     "diapo_non_pertinent": "B5-biodiversite-non-pertinent"
                 }
             }

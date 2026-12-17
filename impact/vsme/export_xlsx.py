@@ -71,7 +71,8 @@ def _export_simple(champ, data, cellule_destination: Cell) -> Cell:
 
 
 def _export_choix_multiple(champ, data, cellule_depart: Cell) -> Cell:
-    for offset_ligne, valeur in enumerate(data):
+    # la donnée est absente si elle a été enregistrée avant l'ajout du champ dans le schéma
+    for offset_ligne, valeur in enumerate(data or []):
         cellule_depart.offset(row=offset_ligne).value = formate_valeur(valeur, champ)
     prochaine_cellule_destination = cellule_depart.offset(column=1)
     return prochaine_cellule_destination

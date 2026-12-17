@@ -12,8 +12,7 @@
                 "obligatoire": true,
                 "export_pptx": {
                     "diapo": "C9-mixite",
-                    "shape": "Rounded Rectangle 1",
-                    "diapo_non_pertinent": "C9-mixite-non-pertinent"
+                    "shape": "Rounded Rectangle 1"
                 }
             }
         ],

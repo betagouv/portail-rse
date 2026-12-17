@@ -10,7 +10,11 @@
                 "description": "Unité : %",
                 "type": "nombre_decimal",
                 "unité": "%",
-                "obligatoire": true
+                "obligatoire": true,
+                "export_pptx": {
+                    "diapo": "C5-effectifs",
+                    "shape": "C5-40"
+                }
             }
         ],
         "volontaire_10_salaries_ou_moins": true,

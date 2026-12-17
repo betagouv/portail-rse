@@ -11,7 +11,8 @@
                 "obligatoire": true,
                 "export_pptx": {
                     "diapo": "B9-accidents",
-                    "shape": "Rounded Rectangle 2"
+                    "shape": "B9-41a",
+                    "cellule": [1, 0]
                 }
             },
             {
@@ -21,7 +22,8 @@
                 "obligatoire": true,
                 "export_pptx": {
                     "diapo": "B9-accidents",
-                    "shape": "Rounded Rectangle 9"
+                    "shape": "B9-41a",
+                    "cellule": [1, 1]
                 }
             }
         ],
@@ -41,14 +43,20 @@
                 "obligatoire": true,
                 "export_pptx": {
                     "diapo": "B9-accidents",
-                    "shape": "Rounded Rectangle 11"
+                    "shape": "B9-41b",
+                    "cellule": [1, 0]
                 }
             },
             {
                 "id": "deces_maladies_professionnelles",
                 "label": "Nombre de décès résultant de maladies professionnelles comptabilisables",
                 "type": "nombre_entier",
-                "obligatoire": true
+                "obligatoire": true,
+                "export_pptx": {
+                    "diapo": "B9-accidents",
+                    "shape": "B9-41b",
+                    "cellule": [1, 1]
+                }
             }
         ],
         "export_xlsx": {

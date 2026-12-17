@@ -29,8 +29,7 @@
                 "lignes": "THEMATIQUES_DURABILITE",
                 "export_pptx": {
                     "diapo": "B2-pratiques",
-                    "shape": "Table 5",
-                    "diapo_non_pertinent": "B2-pratiques-non-pertinent"
+                    "shape": "Table 5"
                 }
             }
         ],

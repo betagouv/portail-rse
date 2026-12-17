@@ -9,6 +9,7 @@ from pptx.enum.text import PP_ALIGN
 from pptx.util import Pt
 
 from utils.pptx import find_slide
+from utils.pptx import NOMS_DIAPO
 from vsme.export_pptx import export_indicateurs
 from vsme.export_pptx import export_rapport_vsme
 from vsme.export_pptx import export_sommaire
@@ -17,7 +18,7 @@ from vsme.export_pptx import formate_valeur
 from vsme.export_pptx import selectionne_diapos_modules_complets
 from vsme.export_pptx import selectionne_diapos_non_applicables
 from vsme.export_pptx import selectionne_diapos_non_pertinents
-from vsme.models import ExigenceDePublication
+from vsme.models import EXIGENCES_DE_PUBLICATION
 from vsme.models import Indicateur
 from vsme.models import RapportVSME
 
@@ -290,39 +291,167 @@ def test_export_pptx_d_un_champ_tableau(entreprise_factory, alice):
             assert paragraph.font.size == Pt(10)
 
 
-def test_export_pptx_B5_enregistré_avec_l_ancien_schéma(entreprise_factory, alice):
-    entreprise = entreprise_factory(utilisateur=alice)
-    rapport_vsme = RapportVSME.objects.create(entreprise=entreprise, annee=2026)
-    indicateur = Indicateur(
-        rapport_vsme=rapport_vsme,
-        schema_id="B5-33",
-        data={
-            "non_pertinent": False,
-            "unite_superficie": "ha",
-            "sites_zones_sensibles": [
+def _exporte_indicateur(rapport_vsme, schema_id, data):
+    indicateur = Indicateur(rapport_vsme=rapport_vsme, schema_id=schema_id, data=data)
+    presentation = Presentation(Path(settings.BASE_DIR, "vsme/exports/vsme.pptx"))
+    export_indicateurs([indicateur], presentation)
+    return presentation
+
+
+def _lignes_tableau(presentation, diapo, shape):
+    table = find_shape(find_slide(presentation, diapo).shapes, shape).table
+    return [[cell.text for cell in row.cells] for row in table.rows]
+
+
+def test_emplacements_des_schemas_presents_dans_le_gabarit_pptx():
+    presentation = Presentation(Path(settings.BASE_DIR, "vsme/exports/vsme.pptx"))
+    assert len(presentation.slides) == len(NOMS_DIAPO)
+
+    for exigence in EXIGENCES_DE_PUBLICATION.values():
+        for schema_id, schema in exigence.load_json_schema().items():
+            for champ in schema["champs"]:
+                export_pptx = champ.get("export_pptx", {})
+                for type_diapo in ("diapo_non_pertinent", "diapo_non_applicable"):
+                    if type_diapo in export_pptx:
+                        assert export_pptx[type_diapo] in NOMS_DIAPO
+                emplacements = export_pptx.get("multidiapos", [])
+                if "diapo" in export_pptx:
+                    emplacements = [export_pptx]
+                for emplacement in emplacements:
+                    shapes = find_slide(presentation, emplacement["diapo"]).shapes
+                    noms = [shape.name for shape in shapes]
+                    assert noms.count(emplacement["shape"]) == 1, (schema_id, champ)
+
+
+def test_export_pptx_omission_informations(rapport_vsme):
+    presentation = _exporte_indicateur(
+        rapport_vsme,
+        "B1-24-b",
+        {
+            "omission_informations": ["B6", "B9"],
+            "utilisation_omission_informations": ["B9"],
+        },
+    )
+
+    assert _lignes_tableau(presentation, "B1-omission-informations", "B1-25")[1:] == [
+        ["B6 - Eau", "-"],
+        ["B9 - Personnel: santé et sécurité", "B9 - Personnel: santé et sécurité"],
+    ]
+
+
+def test_export_pptx_aucune_omission_informations(rapport_vsme):
+    presentation = _exporte_indicateur(
+        rapport_vsme,
+        "B1-24-b",
+        {
+            "non_pertinent": True,
+            "omission_informations": [],
+            "utilisation_omission_informations": [],
+        },
+    )
+
+    lignes = _lignes_tableau(presentation, "B1-omission-informations", "B1-25")
+    assert lignes[1][0] == "Aucune information n'a été omise"
+
+
+def test_export_pptx_consommation_par_combustible(rapport_vsme):
+    presentation = _exporte_indicateur(
+        rapport_vsme,
+        "B3-29-p2",
+        {
+            "consommation_energie_par_combustible": [
+                {"type_combustible": "Aviation gasoline", "quantite": 1000}
+            ],
+            "consommation_energie_autres_combustibles": [
                 {
-                    "id_site": 1,
-                    "superficie": "2",
-                    "dans_zone_sensible": True,
-                    "proximite_zone_sensible": False,
+                    "type_combustible": "Noyaux",
+                    "etat_renouvelabilite": "renouvelable",
+                    "energie": 12,
                 }
             ],
         },
     )
-    chemin_pptx = Path(settings.BASE_DIR, "vsme/exports/vsme.pptx")
-    presentation = Presentation(chemin_pptx)
 
-    export_indicateurs([indicateur], presentation)
+    lignes = _lignes_tableau(presentation, "B3-consommation", "Table 14")
+    assert len(lignes) == 3
+    assert lignes[1][0] == "Aviation gasoline"
+    assert lignes[1][5] == "1000 L"
+    assert lignes[2] == ["Noyaux", "-", "Renouvelable", "-", "-", "-", "12"]
 
-    tableau = find_shape(
-        find_slide(presentation, "B5-surface").shapes, "Table 4"
-    ).table
-    assert [tableau.cell(1, colonne).text for colonne in range(4)] == [
-        "1",
-        "",
-        "OUI",
-        "NON",
+
+@pytest.mark.parametrize(
+    "dans_zone, a_proximite, specificite",
+    [
+        (True, True, "À l'intérieur et à proximité"),
+        (True, False, "À l'intérieur"),
+        (False, True, "À proximité"),
+        (False, False, "-"),
+    ],
+)
+def test_export_pptx_sites_zones_sensibles(
+    dans_zone, a_proximite, specificite, rapport_vsme
+):
+    rapport_vsme.indicateurs.create(
+        schema_id="B1-24-e-vii",
+        data={"sites": [{"id_site": 1, "nom_site": "Usine", "pays": "ALB"}]},
+    )
+
+    presentation = _exporte_indicateur(
+        rapport_vsme,
+        "B5-33",
+        {
+            "non_pertinent": False,
+            "sites_zones_sensibles": [
+                {
+                    "id_site": 1,
+                    "nom_zone_sensible": "Forêt",
+                    "dans_zone_sensible": dans_zone,
+                    "proximite_zone_sensible": a_proximite,
+                },
+                {
+                    # ligne enregistrée avec l'ancien schéma et dont le site n'existe plus
+                    "id_site": 2,
+                    "superficie": "2",
+                    "dans_zone_sensible": dans_zone,
+                    "proximite_zone_sensible": a_proximite,
+                },
+            ],
+        },
+    )
+
+    assert _lignes_tableau(presentation, "B5-surface", "Table 4")[2:] == [
+        ["ALBANIE", "Usine", "Forêt", specificite],
+        ["-", "-", "-", specificite],
     ]
+
+
+def test_export_pptx_non_pertinent_alors_que_le_schema_ne_le_permet_plus(rapport_vsme):
+    presentation = _exporte_indicateur(
+        rapport_vsme, "C1-47-d", {"non_pertinent": True, "strategie_durabilite": ""}
+    )
+
+    export_pptx = Indicateur.get_schema("C1-47-d")["champs"][0]["export_pptx"]
+    shapes = find_slide(presentation, export_pptx["diapo"]).shapes
+    assert "Non pertinent" in find_shape(shapes, export_pptx["shape"]).text_frame.text
+
+
+def test_export_pptx_dans_une_cellule_de_tableau(rapport_vsme):
+    presentation = _exporte_indicateur(
+        rapport_vsme,
+        "B9-41b",
+        {"deces_accidents_travail": 2, "deces_maladies_professionnelles": 1},
+    )
+
+    assert _lignes_tableau(presentation, "B9-accidents", "B9-41b")[1] == ["2", "1"]
+
+
+def test_export_pptx_champ_absent_des_donnees_enregistrees(rapport_vsme):
+    """un champ ajouté depuis l'enregistrement ne doit pas être exporté avec la valeur 0"""
+    presentation = _exporte_indicateur(
+        rapport_vsme, "B9-41b", {"deces_accidents_travail": 2}
+    )
+
+    assert _lignes_tableau(presentation, "B9-accidents", "B9-41b")[1] == ["2", "-"]
 
 
 def test_export_pptx_d_un_champ_tableau_à_lignes_fixes_avec_choix_binaire_radio(
@@ -596,11 +725,7 @@ def test_selectionne_diapos_non_applicables_d_un_indicateur_non_applicable(
 
     # "B2-26-p1" "Participation effective à la gouvernance" est non applicable
     # donc suppression de ‘diapo’
-    schema_indicateur = list(
-        ExigenceDePublication.par_indicateur_schema_id("B2-26-p1")
-        .load_json_schema()
-        .values()
-    )[0]
+    schema_indicateur = Indicateur.get_schema("B2-26-p1")
     index_diapo_a_supprimer = schema_indicateur["champs"][0]["export_pptx"][
         "diapo"
     ]  # 10
@@ -623,11 +748,7 @@ def test_selectionne_diapos_non_applicables_d_un_indicateur_applicable(
 
     # "B2-26-p1" "Participation effective à la gouvernance" est applicable
     # donc suppression de 'diapo_non_applicable'
-    schema_indicateur = list(
-        ExigenceDePublication.par_indicateur_schema_id("B2-26-p1")
-        .load_json_schema()
-        .values()
-    )[0]
+    schema_indicateur = Indicateur.get_schema("B2-26-p1")
     index_diapo_a_supprimer = schema_indicateur["champs"][0]["export_pptx"][
         "diapo_non_applicable"
     ]  # 9
@@ -659,8 +780,8 @@ def test_selectionne_diapos_non_applicables_C5_applicable(entreprise_factory, al
 def test_selectionne_diapos_non_applicables_C5_non_applicable(
     entreprise_factory, alice
 ):
-    # Moins de 50 salariés → C5 non applicable.
-    # La diapo (67) est supprimée, la diapo non applicable (68) est gardée.
+    # Moins de 50 salariés → C5 non applicable sauf le taux de rotation du personnel.
+    # La diapo est gardée pour le taux de rotation, la diapo non applicable aussi.
     entreprise = entreprise_factory(utilisateur=alice)
     rapport_vsme = RapportVSME.objects.create(entreprise=entreprise, annee=2026)
     Indicateur.objects.create(
@@ -676,7 +797,7 @@ def test_selectionne_diapos_non_applicables_C5_non_applicable(
 
     diapos_a_supprimer = selectionne_diapos_non_applicables(rapport_vsme)
 
-    assert "C5-effectifs" in diapos_a_supprimer
+    assert "C5-effectifs" not in diapos_a_supprimer
     assert "C5-effectifs-non-applicable" not in diapos_a_supprimer
 
 
@@ -817,7 +938,7 @@ def test_selectionne_diapos_modules_complets(
 
 @pytest.mark.parametrize(
     "non_pertinent, diapo_a_supprimer",
-    [(True, {"B2-pratiques"}), (False, {"B2-pratiques-non-pertinent"})],
+    [(True, {"B1-certifications"}), (False, {"B1-certifications-non-pertinent"})],
 )
 def test_selectionne_diapos_non_pertinents(
     non_pertinent, diapo_a_supprimer, entreprise_factory, alice
@@ -826,7 +947,7 @@ def test_selectionne_diapos_non_pertinents(
     rapport_vsme = RapportVSME.objects.create(entreprise=entreprise, annee=2026)
     indicateur = Indicateur(
         rapport_vsme=rapport_vsme,
-        schema_id="B2-26",
+        schema_id="B1-25",
         data={"non_pertinent": non_pertinent},
     )
 

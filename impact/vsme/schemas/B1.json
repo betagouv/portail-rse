@@ -39,7 +39,11 @@
                 "label": "Information omises",
                 "type": "choix_multiple",
                 "choix": "CHOIX_EXIGENCE_DE_PUBLICATION",
-                "obligatoire": true
+                "obligatoire": true,
+                "export_pptx": {
+                    "diapo": "B1-omission-informations",
+                    "shape": "B1-25"
+                }
             },
             {
                 "id": "utilisation_omission_informations",

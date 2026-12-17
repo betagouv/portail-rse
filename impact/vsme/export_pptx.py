@@ -54,12 +54,12 @@ def export_sommaire(rapport_vsme, presentation):
         _remove_shapes_from_slide(
             presentation,
             "sommaire",
-            ("22", "23", "39", "40", "47", "48", "49", "54", "55", "56"),
+            ("22", "23", "39", "40", "47", "48", "49", "54", "55"),
         )
         _remove_shapes_from_slide(presentation, "information-generale", ("22", "23"))
         _remove_shapes_from_slide(presentation, "environnement", ("31", "32"))
         _remove_shapes_from_slide(presentation, "social", ("10", "11", "12"))
-        _remove_shapes_from_slide(presentation, "gouvernance", ("17", "18", "20"))
+        _remove_shapes_from_slide(presentation, "gouvernance", ("17", "18"))
 
 
 def _remove_shapes_from_slide(presentation, slide_num, shape_nums):
@@ -104,6 +104,7 @@ def selectionne_diapos_non_pertinents(indicateurs):
 
 def selectionne_diapos_non_applicables(rapport_vsme):
     diapos_a_supprimer = set()
+    diapos_a_garder = set()
 
     tous_les_indicateur_schema_ids = [
         schema_id
@@ -125,6 +126,9 @@ def selectionne_diapos_non_applicables(rapport_vsme):
                 ):
                     diapo_a_supprimer = champ["export_pptx"]["diapo_non_applicable"]
                     diapos_a_supprimer.add(diapo_a_supprimer)
+                elif "diapo" in champ.get("export_pptx", {}):
+                    # la diapo peut être partagée avec un indicateur non applicable (ex : C5)
+                    diapos_a_garder.add(champ["export_pptx"]["diapo"])
         else:
             # supprimer les diapos applicables (diapo et diapo_non_pertinent)
             for champ in schema_indicateur["champs"]:
@@ -144,7 +148,7 @@ def selectionne_diapos_non_applicables(rapport_vsme):
                     for multidiapo in export_pptx.get("multidiapos", []):
                         diapos_a_supprimer.add(multidiapo["diapo"])
 
-    return diapos_a_supprimer
+    return diapos_a_supprimer - diapos_a_garder
 
 
 def selectionne_diapos_modules_complets(rapport_vsme):
@@ -178,6 +182,7 @@ def export_indicateurs(indicateurs, presentation):
 
 
 def _export_indicateur(indicateur, presentation):
+    indicateur_data = indicateur.data
     for champ in indicateur.schema["champs"]:
         if "export_pptx" not in champ:
             continue
@@ -188,17 +193,21 @@ def _export_indicateur(indicateur, presentation):
                 continue
 
             # insère le texte de non pertinence si est coché par l'utilisateur
-            texte = (
-                "Non pertinent"
-                if indicateur.schema["si_pertinent"] is True
-                else indicateur.schema["si_pertinent"]
-            )
+            # (le schéma peut ne plus le permettre depuis l'enregistrement)
+            si_pertinent = indicateur.schema.get("si_pertinent", True)
+            texte = "Non pertinent" if si_pertinent is True else si_pertinent
             _export_champ_monodiapo(
                 {"type": "non_pertinent"}, texte, export_pptx, presentation
             )
         else:
-            data = indicateur.data.get(champ["id"])
-            if "multidiapos" in export_pptx:
+            if champ["id"] not in indicateur_data:
+                # la donnée a été enregistrée avant l'ajout du champ dans le schéma
+                continue
+            data = indicateur_data[champ["id"]]
+            if champ["id"] in LIGNES_TABLEAUX_SPECIFIQUES:
+                lignes = LIGNES_TABLEAUX_SPECIFIQUES[champ["id"]](indicateur)
+                _export_lignes(lignes, export_pptx, presentation)
+            elif "multidiapos" in export_pptx:
                 _export_champ_multidiapos(champ, data, export_pptx, presentation)
             else:
                 _export_champ_monodiapo(champ, data, export_pptx, presentation)
@@ -236,7 +245,119 @@ def _export_champ_monodiapo(champ, data, export_pptx, presentation):
     diapo = find_slide(presentation, numero_diapo)
     nom_shape = export_pptx["shape"]
     shape = find_shape(diapo.shapes, nom_shape)
-    _export_champ(champ, data, shape)
+    if "cellule" in export_pptx or champ["type"] == "non_pertinent" and shape.has_table:
+        cell = shape.table.cell(*export_pptx.get("cellule", (1, 0)))
+        cell.text = formate_valeur(data, champ)
+        _applique_style_cellule(cell, data, champ)
+    else:
+        _export_champ(champ, data, shape)
+
+
+def _export_lignes(lignes, export_pptx, presentation):
+    """Remplit un tableau dont les colonnes ne correspondent pas à celles du schéma"""
+    diapo = find_slide(presentation, export_pptx["diapo"])
+    table = find_shape(diapo.shapes, export_pptx["shape"]).table
+    nombre_lignes_titre = export_pptx.get("nombre_lignes_titre", 1)
+    _formate_hauteur_tableau(lignes, table, nombre_lignes_titre)
+    for index_ligne, ligne in enumerate(lignes, start=nombre_lignes_titre):
+        for index_colonne, texte in enumerate(ligne):
+            cell = table.cell(index_ligne, index_colonne)
+            cell.text = texte
+            _applique_style_cellule(cell, texte, {"type": "texte"})
+
+
+def _champ(indicateur, champ_id):
+    return next(c for c in indicateur.schema["champs"] if c["id"] == champ_id)
+
+
+def _lignes_omission_informations(indicateur):
+    omissions = indicateur.data.get("omission_informations") or []
+    utilisations = indicateur.data.get("utilisation_omission_informations") or []
+    champ = _champ(indicateur, "omission_informations")
+    return [
+        [
+            formate_valeur(code, champ) if code in codes else "-"
+            for codes in (omissions, utilisations)
+        ]
+        for code in dict.fromkeys(omissions + utilisations)
+    ]
+
+
+def _lignes_combustibles(indicateur):
+    lignes = []
+    for champ_id in (
+        "consommation_energie_par_combustible",
+        "consommation_energie_autres_combustibles",
+    ):
+        colonnes = {
+            colonne["id"]: colonne
+            for colonne in _champ(indicateur, champ_id)["colonnes"]
+        }
+        for combustible in indicateur.data.get(champ_id) or []:
+            if not combustible:
+                continue
+            textes = {
+                id: formate_valeur(valeur, colonnes[id])
+                for id, valeur in combustible.items()
+                if id in colonnes and valeur not in (None, "")
+            }
+            if "quantite" in textes:
+                # le gabarit n'a pas de colonne pour l'unité
+                unite = combustible.get("unite") or ""
+                textes["quantite"] = f"{textes['quantite']} {unite}".strip()
+            lignes.append(
+                [
+                    textes.get(id, "-")
+                    for id in (
+                        "type_combustible",
+                        "etat_chimique",
+                        "etat_renouvelabilite",
+                        "densite",
+                        "NCV",
+                        "quantite",
+                        "energie",
+                    )
+                ]
+            )
+    return lignes
+
+
+def _lignes_sites_zones_sensibles(indicateur):
+    indicateur_sites = indicateur.rapport_vsme.indicateurs.filter(
+        schema_id="B1-24-e-vii"
+    ).first()
+    sites = indicateur_sites.data.get("sites", []) if indicateur_sites else []
+    sites_par_id = {site["id_site"]: site for site in sites if site}
+    lignes = []
+    for zone in indicateur.data["sites_zones_sensibles"]:
+        if not zone:
+            continue
+        site = sites_par_id.get(zone["id_site"], {})
+        match zone["dans_zone_sensible"], zone["proximite_zone_sensible"]:
+            case True, True:
+                specificite = "À l'intérieur et à proximité"
+            case True, _:
+                specificite = "À l'intérieur"
+            case _, True:
+                specificite = "À proximité"
+            case _:
+                specificite = "-"
+        lignes.append(
+            [
+                CODES_PAYS_ISO_3166_1.get(site.get("pays"), "-"),
+                site.get("nom_site", "-"),
+                zone.get("nom_zone_sensible") or "-",
+                specificite,
+            ]
+        )
+    return lignes
+
+
+LIGNES_TABLEAUX_SPECIFIQUES = {
+    "omission_informations": _lignes_omission_informations,
+    "consommation_energie_par_combustible": _lignes_combustibles,
+    "sites_zones_sensibles": _lignes_sites_zones_sensibles,
+}
 
 
 def _export_champ(champ, data, shape):
@@ -305,8 +426,8 @@ def _export_tableau(champ, data, shape):
             _applique_style_cellule(cell, data_cellule, schema_colonne)
 
 
-def _formate_hauteur_tableau(data, table):
-    nombre_lignes_a_garder = 2  # titre et première ligne de données
+def _formate_hauteur_tableau(data, table, nombre_lignes_titre=1):
+    nombre_lignes_a_garder = nombre_lignes_titre + 1  # et première ligne de données
     trs_a_supprimer = [
         table.rows[i]._tr for i in range(nombre_lignes_a_garder, len(table.rows))
     ]
@@ -315,11 +436,11 @@ def _formate_hauteur_tableau(data, table):
 
     nombre_lignes_a_ajouter = len(data) - 1  # première ligne déjà présente donc -1
     for _ in range(nombre_lignes_a_ajouter):
-        _ajoute_ligne_tableau(table)
+        _ajoute_ligne_tableau(table, nombre_lignes_titre)
 
 
-def _ajoute_ligne_tableau(table):
-    tr_source = table.rows[1]._tr
+def _ajoute_ligne_tableau(table, index_ligne_source):
+    tr_source = table.rows[index_ligne_source]._tr
     tr_nouveau = copy.deepcopy(tr_source)
     ns = "http://schemas.openxmlformats.org/drawingml/2006/main"
     for t in tr_nouveau.findall(f".//{{{ns}}}t"):
