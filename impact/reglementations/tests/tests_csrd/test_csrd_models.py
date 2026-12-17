@@ -112,7 +112,7 @@ def test_debut_avancement_etapes_csrd(csrd):
     # par défaut, rien n'est validé
     for index, action in enumerate(csrd.avancement_etapes(), start=1):
         assert action["etape"] == ETAPES_CSRD[index]
-        assert action["validee"] == False
+        assert action["validee"] is False
     assert csrd.avancement_etapes()[0]["lien"] == reverse_lazy(
         "reglementations:gestion_csrd",
         kwargs={
@@ -124,7 +124,7 @@ def test_debut_avancement_etapes_csrd(csrd):
     # rien n'est validé car seule la première sous-etape est validée
     csrd.etape_validee = id_sous_etape_selection_enjeux
     for action in csrd.avancement_etapes():
-        assert action["validee"] == False
+        assert action["validee"] is False
     assert csrd.avancement_etapes()[0]["lien"] == reverse_lazy(
         "reglementations:gestion_csrd",
         kwargs={
@@ -175,7 +175,7 @@ def test_debut_avancement_etapes_csrd(csrd):
         ),
     }
     for action in csrd.avancement_etapes()[1:]:
-        assert action["validee"] == False
+        assert action["validee"] is False
 
     # la première étape est validée car la première sous-etape
     # de la seconde étape est validée
@@ -192,7 +192,7 @@ def test_debut_avancement_etapes_csrd(csrd):
         ),
     }
     for action in csrd.avancement_etapes()[1:]:
-        assert action["validee"] == False
+        assert action["validee"] is False
 
 
 def test_fin_avancement_etapes_csrd(csrd):
@@ -204,7 +204,7 @@ def test_fin_avancement_etapes_csrd(csrd):
     # tout est validé
     for index, action in enumerate(csrd.avancement_etapes(), start=1):
         assert action["etape"] == ETAPES_CSRD[index]
-        assert action["validee"] == True
+        assert action["validee"] is True
     assert csrd.avancement_etapes()[-1]["lien"] == reverse_lazy(
         "reglementations:gestion_csrd",
         kwargs={
