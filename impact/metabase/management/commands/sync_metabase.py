@@ -300,7 +300,7 @@ class Command(BaseCommand):
                 entreprise_id=habilitation.entreprise_id,  # optimisation possible car la clé primaire de l'objet Metabase est identique à la clé primaire dans PortailRSE
                 fonctions=habilitation.fonctions,
                 invitation_id=(
-                    habilitation.invitation_id if habilitation.invitation_id else None
+                    habilitation.invitation_id or None
                 ),  # optimisation possible car la clé primaire de l'objet Metabase est identique à la clé primaire dans PortailRSE
             )
             bulk.append(mb_habilitation)
