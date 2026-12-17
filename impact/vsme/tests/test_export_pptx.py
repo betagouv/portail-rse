@@ -4,6 +4,7 @@ import pytest
 from django.conf import settings
 from django.urls import reverse
 from pptx import Presentation
+from pptx.enum.shapes import PP_PLACEHOLDER
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 from pptx.util import Pt
@@ -11,6 +12,7 @@ from pptx.util import Pt
 from utils.pptx import find_slide
 from utils.pptx import NOMS_DIAPO
 from vsme.export_pptx import export_indicateurs
+from vsme.export_pptx import export_pied_de_page
 from vsme.export_pptx import export_rapport_vsme
 from vsme.export_pptx import export_sommaire
 from vsme.export_pptx import find_shape
@@ -301,6 +303,23 @@ def _exporte_indicateur(rapport_vsme, schema_id, data):
 def _lignes_tableau(presentation, diapo, shape):
     table = find_shape(find_slide(presentation, diapo).shapes, shape).table
     return [[cell.text for cell in row.cells] for row in table.rows]
+
+
+def test_export_pptx_pied_de_page(rapport_vsme):
+    presentation = Presentation(Path(settings.BASE_DIR, "vsme/exports/vsme.pptx"))
+
+    export_pied_de_page(rapport_vsme, presentation)
+
+    pied_de_page = [
+        shape.text_frame.text
+        for diapo in presentation.slides
+        for shape in diapo.placeholders
+        if shape.placeholder_format.type == PP_PLACEHOLDER.FOOTER
+    ]
+    assert len(pied_de_page) == 70
+    assert set(pied_de_page) == {
+        f"{rapport_vsme.entreprise.denomination} - Rapport VS {rapport_vsme.annee}"
+    }
 
 
 def test_emplacements_des_schemas_presents_dans_le_gabarit_pptx():

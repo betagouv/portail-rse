@@ -1,6 +1,7 @@
 import copy
 
 from pptx.dml.color import RGBColor
+from pptx.enum.shapes import PP_PLACEHOLDER
 from pptx.enum.text import MSO_ANCHOR
 from pptx.enum.text import PP_ALIGN
 from pptx.util import Pt
@@ -25,6 +26,7 @@ def export_rapport_vsme(rapport_vsme, presentation):
         if schema_existe(indicateur.schema_id)
     ]
     export_couverture(rapport_vsme, presentation)
+    export_pied_de_page(rapport_vsme, presentation)
     export_sommaire(rapport_vsme, presentation)
     export_indicateurs(indicateurs, presentation)
     supprime_diapos_inutiles(indicateurs, rapport_vsme, presentation)
@@ -47,6 +49,17 @@ def export_couverture(rapport_vsme, presentation):
     shape_titre.text_frame.paragraphs[1].runs[
         0
     ].text = f"Rapport VS {rapport_vsme.annee}"
+
+
+def export_pied_de_page(rapport_vsme, presentation):
+    texte = f"{rapport_vsme.entreprise.denomination} - Rapport VS {rapport_vsme.annee}"
+    for diapo in presentation.slides:
+        for shape in diapo.placeholders:
+            if shape.placeholder_format.type == PP_PLACEHOLDER.FOOTER:
+                premier_run, *autres_runs = shape.text_frame.paragraphs[0].runs
+                premier_run.text = texte
+                for run in autres_runs:
+                    run.text = ""
 
 
 def export_sommaire(rapport_vsme, presentation):
