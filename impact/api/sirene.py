@@ -33,7 +33,7 @@ def recherche_unite_legale_par_siren(siren):
         with sentry_sdk.new_scope() as scope:
             scope.set_level("info")
             sentry_sdk.capture_exception(e)
-        raise APIError(SERVER_ERROR)
+        raise APIError(SERVER_ERROR) from e
 
     match response.status_code:
         case 200:
@@ -134,7 +134,7 @@ def recherche_unites_legales_par_nom_ou_siren(recherche):
         with sentry_sdk.new_scope() as scope:
             scope.set_level("info")
             sentry_sdk.capture_exception(e)
-        raise APIError(SERVER_ERROR)
+        raise APIError(SERVER_ERROR) from e
 
     match response.status_code:
         case 200:

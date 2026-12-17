@@ -238,8 +238,8 @@ class IndicateurInconnu(Exception):
 def indicateur_vsme(request, rapport_vsme, indicateur_schema_id):
     try:
         indicateur_schema = load_indicateur_schema(indicateur_schema_id)
-    except IndicateurInconnu:
-        raise Http404("Indicateur VSME inconnu")
+    except IndicateurInconnu as e:
+        raise Http404("Indicateur VSME inconnu") from e
 
     exigence_de_publication = ExigenceDePublication.par_indicateur_schema_id(
         indicateur_schema_id
@@ -390,8 +390,8 @@ def indicateur_vsme(request, rapport_vsme, indicateur_schema_id):
 def reinitialiser_indicateur_vsme(request, rapport_vsme, indicateur_schema_id):
     try:
         indicateur_schema = load_indicateur_schema(indicateur_schema_id)
-    except IndicateurInconnu:
-        raise Http404("Indicateur VSME inconnu")
+    except IndicateurInconnu as e:
+        raise Http404("Indicateur VSME inconnu") from e
 
     rapport_vsme.indicateurs.filter(schema_id=indicateur_schema_id).delete()
 
@@ -419,8 +419,8 @@ def load_indicateur_schema(indicateur_schema_id):
             exigence_de_publication_schema[indicateur_schema_id],
             schema_id=indicateur_schema_id,
         )
-    except KeyError:
-        raise IndicateurInconnu()
+    except KeyError as e:
+        raise IndicateurInconnu() from e
 
 
 def preremplit_indicateur(indicateur_schema_id, rapport_vsme):

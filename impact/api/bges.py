@@ -19,7 +19,7 @@ def last_reporting_year(siren):
         with sentry_sdk.new_scope() as scope:
             scope.set_level("info")
             sentry_sdk.capture_exception(e)
-        raise APIError()
+        raise APIError() from e
 
     if response.status_code != 200:
         sentry_sdk.capture_message(API_ERROR_SENTRY_MESSAGE.format(NOM_API))
@@ -29,7 +29,7 @@ def last_reporting_year(siren):
         return extract_last_reporting_year(response.json())
     except Exception as e:
         sentry_sdk.capture_exception(e)
-        raise APIError()
+        raise APIError() from e
 
 
 def extract_last_reporting_year(json_data) -> int | None:

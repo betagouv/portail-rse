@@ -28,7 +28,7 @@ def recherche_par_siren(siren):
         with sentry_sdk.new_scope() as scope:
             scope.set_level("info")
             sentry_sdk.capture_exception(e)
-        raise APIError(SERVER_ERROR)
+        raise APIError(SERVER_ERROR) from e
 
     match response.status_code:
         case 200:
@@ -123,7 +123,7 @@ def recherche_textuelle(recherche):
         with sentry_sdk.new_scope() as scope:
             scope.set_level("info")
             sentry_sdk.capture_exception(e)
-        raise APIError(SERVER_ERROR)
+        raise APIError(SERVER_ERROR) from e
 
     match response.status_code:
         case 200:
