@@ -45,7 +45,7 @@ def nouvel_effectif(entreprise):
             return "0-9"
         else:
             return "10-49"
-    except api.exceptions.TooManyRequestError as e:
+    except api.exceptions.TooManyRequestError:
         time.sleep(1)
         return nouvel_effectif(entreprise)
     except api.exceptions.APIError as e:
