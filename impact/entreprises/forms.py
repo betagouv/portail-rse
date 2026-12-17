@@ -8,17 +8,17 @@ from django.urls import reverse_lazy
 from django.utils.timezone import datetime
 from django.utils.timezone import timezone
 
-from .models import ActualisationCaracteristiquesAnnuelles
-from .models import CaracteristiquesAnnuelles
-from .models import CODE_PAYS_FRANCE
-from .models import DENOMINATION_MAX_LENGTH
-from .models import Entreprise
 from utils.forms import DateInput
 from utils.forms import DsfrForm
 from utils.forms import sans_balise_html
 from utils.pays import CHOIX_PAYS_DISPONIBLES
 from utils.pays import PAYS_DISPONIBLES
 
+from .models import ActualisationCaracteristiquesAnnuelles
+from .models import CaracteristiquesAnnuelles
+from .models import CODE_PAYS_FRANCE
+from .models import DENOMINATION_MAX_LENGTH
+from .models import Entreprise
 
 ERREUR_CHAMP_MANQUANT_GROUPE = (
     "Ce champ est obligatoire lorsque l'entreprise appartient à un groupe"

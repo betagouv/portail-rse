@@ -25,11 +25,11 @@ from tableau_de_bord.context import tableau_de_bord_menu_context
 from utils.messages import message_error_sans_html
 from utils.messages import message_info_sans_html
 from utils.messages import message_success_sans_html
-from utils.pptx import PPTX_CONTENT_TYPE
 from utils.pptx import pptx_bytes
+from utils.pptx import PPTX_CONTENT_TYPE
 from utils.pptx import pptx_response
-from utils.xlsx import XLSX_CONTENT_TYPE
 from utils.xlsx import xlsx_bytes
+from utils.xlsx import XLSX_CONTENT_TYPE
 from utils.xlsx import xlsx_response
 from vsme.export_pptx import export_rapport_vsme
 from vsme.export_xlsx import export_exigence_de_publication
@@ -44,7 +44,6 @@ from vsme.models import EXIGENCES_DE_PUBLICATION
 from vsme.models import get_exercices_disponibles
 from vsme.models import Indicateur
 from vsme.models import RapportVSME
-
 
 ETAPES = {
     "introduction": "Introduction",

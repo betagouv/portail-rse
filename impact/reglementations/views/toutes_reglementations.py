@@ -1,5 +1,4 @@
 from entreprises.models import CaracteristiquesAnnuelles
-from reglementations.views.vsme import VSMEReglementation
 from reglementations.views.audit_energetique import AuditEnergetiqueReglementation
 from reglementations.views.base import ReglementationStatus
 from reglementations.views.bdese import BDESEReglementation
@@ -9,6 +8,7 @@ from reglementations.views.dispositif_alerte import DispositifAlerteReglementati
 from reglementations.views.dispositif_anticorruption import DispositifAntiCorruption
 from reglementations.views.index_egapro import IndexEgaproReglementation
 from reglementations.views.plan_vigilance import PlanVigilanceReglementation
+from reglementations.views.vsme import VSMEReglementation
 
 REGLEMENTATIONS = [
     VSMEReglementation,

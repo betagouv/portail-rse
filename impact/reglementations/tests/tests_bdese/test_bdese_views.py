@@ -10,8 +10,8 @@ from entreprises.exceptions import EntrepriseNonQualifieeError
 from entreprises.models import CaracteristiquesAnnuelles
 from habilitations.models import Habilitation
 from reglementations.models import annees_a_remplir_bdese
-from reglementations.models import BDESE_300
 from reglementations.models import BDESE_50_300
+from reglementations.models import BDESE_300
 from reglementations.models import BDESEAvecAccord
 from reglementations.tests.tests_bdese.test_bdese_forms import configuration_form_data
 from reglementations.views.bdese import get_or_create_bdese

@@ -8,7 +8,6 @@ from api.bges import last_reporting_year
 from api.exceptions import APIError
 from utils.mock_response import MockedResponse
 
-
 SIREN = "123456789"
 
 

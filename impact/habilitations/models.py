@@ -6,9 +6,10 @@ from django.core.validators import MinLengthValidator
 from django.db import models
 from django.db.utils import IntegrityError
 
-from .enums import UserRole
 from entreprises.models import Entreprise
 from utils.models import TimestampedModel
+
+from .enums import UserRole
 
 FONCTIONS_MIN_LENGTH = 3
 FONCTIONS_MAX_LENGTH = 250

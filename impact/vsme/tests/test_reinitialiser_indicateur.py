@@ -2,7 +2,6 @@ import pytest
 from django.contrib.messages import SUCCESS
 from django.urls import reverse
 
-
 INDICATEUR_SCHEMA_ID = "B1-24-a"
 REINITIALISER_INDICATEUR_VSME_URL = (
     "/indicateurs/vsme/{vsme_id}/indicateur/{indicateur_schema_id}/reinitialiser/"

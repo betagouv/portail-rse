@@ -2,7 +2,6 @@ from django.urls import reverse
 
 from habilitations.models import Habilitation
 
-
 RAPPORT_URL = "/tableau-de-bord/{id_public}/rapport/"
 RAPPORT_URL_GENERIQUE = "/tableau-de-bord/rapport/"
 

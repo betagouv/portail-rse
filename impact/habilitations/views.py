@@ -10,10 +10,6 @@ from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 
-from .enums import UserRole
-from .forms import InvitationForm
-from .models import Habilitation
-from .models import HabilitationError
 from entreprises.models import Entreprise
 from habilitations.decorators import role
 from invitations.models import Invitation
@@ -22,6 +18,11 @@ from utils.htmx import HttpResponseRedirectSeeOther
 from utils.messages import message_error_sans_html
 from utils.messages import message_success_sans_html
 from utils.tokens import make_token
+
+from .enums import UserRole
+from .forms import InvitationForm
+from .models import Habilitation
+from .models import HabilitationError
 
 
 @login_required()

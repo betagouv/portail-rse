@@ -11,7 +11,6 @@ from api.ratios_financiers import RATIOS_FINANCIERS_TIMEOUT
 from entreprises.models import CaracteristiquesAnnuelles
 from utils.mock_response import MockedResponse
 
-
 SIREN = "123456789"
 
 

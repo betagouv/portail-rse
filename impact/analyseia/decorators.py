@@ -4,9 +4,10 @@ from django.core.exceptions import PermissionDenied
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 
-from .models import AnalyseIA
 from habilitations.models import Habilitation
 from reglementations.models.csrd import RapportCSRD
+
+from .models import AnalyseIA
 
 
 def analyse_requise(function):

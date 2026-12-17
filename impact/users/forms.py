@@ -5,11 +5,12 @@ from django.contrib.auth.forms import PasswordResetForm as BasePasswordResetForm
 from django.contrib.auth.forms import SetPasswordForm as BaseSetPasswordForm
 from django.core.exceptions import ValidationError
 
-from .models import User
 from utils.anonymisation import cache_partiellement_un_email
 from utils.forms import DsfrForm
 from utils.forms import SafeEmailField
 from utils.forms import sans_balise_html
+
+from .models import User
 
 
 class LoginForm(DsfrForm, AuthenticationForm):

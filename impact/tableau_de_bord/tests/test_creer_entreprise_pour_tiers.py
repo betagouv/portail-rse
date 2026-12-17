@@ -10,7 +10,6 @@ from habilitations.enums import UserRole
 from habilitations.models import Habilitation
 from invitations.models import Invitation
 
-
 # Tests d'acces au tableau de bord conseiller
 
 
