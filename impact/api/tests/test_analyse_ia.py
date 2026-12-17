@@ -70,7 +70,7 @@ def test_echec_erreur_de_l_API(mocker):
 
 def test_succès_lancement_analyse_mais_status_manquant(mocker):
     json_content = {}
-    faked_request = mocker.patch(
+    mocker.patch(
         "requests.post", return_value=MockedResponse(200, json_content)
     )
     capture_message_mock = mocker.patch("sentry_sdk.capture_message")

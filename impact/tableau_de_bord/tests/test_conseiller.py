@@ -52,7 +52,7 @@ def test_rattachement_entreprise_existante_avec_administrateur(
     Habilitation.ajouter(entreprise, alice, UserRole.ADMINISTRATEUR)
 
     client.force_login(conseiller_rse)
-    response = client.post(
+    client.post(
         reverse("tableau_de_bord:conseiller"),
         {"siren": "123456789", "fonctions": "Consultant CSRD"},
     )
@@ -71,7 +71,7 @@ def test_rattachement_entreprise_inexistante(
     client.force_login(conseiller_rse)
     SIREN = mock_api_infos_entreprise.return_value["siren"]
 
-    response = client.post(
+    client.post(
         reverse("tableau_de_bord:conseiller"),
         {
             "siren": SIREN,

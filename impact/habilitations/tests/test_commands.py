@@ -85,7 +85,7 @@ def test_nettoie_entreprise_test_ne_laisse_que_l_entreprise_test_sur_le_compte_u
 def test_nettoie_utilisateur_test_force_non_conseiller_rse(
     user_test, entreprise_factory
 ):
-    entreprise_test = entreprise_factory(identifiant=settings.SIREN_ENTREPRISE_TEST)
+    entreprise_factory(identifiant=settings.SIREN_ENTREPRISE_TEST)
     user_test.is_conseiller_rse = True
     user_test.save()
 

@@ -663,7 +663,7 @@ def test_envoie_resultat_ia_email_non_bloquant(client, analyse, mocker):
   }"""
 
     url = ACTUALISATION_ETAT_URL.format(analyse_id=analyse.id, version_ia=1)
-    response = client.post(
+    client.post(
         url,
         {
             "status": "success",
