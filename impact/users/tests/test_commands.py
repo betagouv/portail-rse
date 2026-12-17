@@ -72,7 +72,7 @@ def test_supprime_utilisateurs_non_confirmes(django_user_model):
     il_y_a_moins_de_deux_mois = il_y_a_deux_mois + relativedelta(days=1)
     il_y_a_plus_de_deux_mois = il_y_a_deux_mois + relativedelta(days=-1)
 
-    with freeze_time(il_y_a_plus_de_deux_mois) as frozen_datetime:
+    with freeze_time(il_y_a_plus_de_deux_mois):
         alice = django_user_model.objects.create(
             email="alice@portail-rse.test",
             is_email_confirmed=False,
@@ -82,7 +82,7 @@ def test_supprime_utilisateurs_non_confirmes(django_user_model):
             is_email_confirmed=True,
         )
 
-    with freeze_time(il_y_a_moins_de_deux_mois) as frozen_datetime:
+    with freeze_time(il_y_a_moins_de_deux_mois):
         charlie = django_user_model.objects.create(
             email="charlie@portail-rse.test",
             is_email_confirmed=False,
@@ -101,7 +101,7 @@ def test_check_supprime_utilisateurs_non_confirmes(django_user_model):
     il_y_a_deux_mois = date.today() + relativedelta(months=-2)
     il_y_a_plus_de_deux_mois = il_y_a_deux_mois + relativedelta(days=-1)
 
-    with freeze_time(il_y_a_plus_de_deux_mois) as frozen_datetime:
+    with freeze_time(il_y_a_plus_de_deux_mois):
         alice = django_user_model.objects.create(
             email="alice@portail-rse.test",
             is_email_confirmed=False,

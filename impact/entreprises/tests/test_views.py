@@ -124,7 +124,7 @@ def test_entreprises_page_requires_login(client):
 
 
 def test_entreprises_page_for_logged_user(client, alice, entreprise_factory):
-    entreprise = entreprise_factory(utilisateur=alice)
+    entreprise_factory(utilisateur=alice)
     client.force_login(alice)
 
     response = client.get("/entreprises")

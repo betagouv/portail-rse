@@ -674,7 +674,6 @@ def csrd_required_with_enjeux(function):
     def wrap(request, id_public):
         entreprise = get_object_or_404(Entreprise, id_public=id_public)
         try:
-            habilitation = request.user.habilitation_set.get(entreprise=entreprise)
             csrd = RapportCSRD.objects.prefetch_related("enjeux", "enjeux__parent").get(
                 entreprise=entreprise,
                 proprietaire=None,  # à supprimer une fois les documents personnels supprimés de la bdd

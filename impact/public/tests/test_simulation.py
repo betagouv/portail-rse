@@ -246,7 +246,7 @@ def test_simulation_par_un_utilisateur_authentifie_sur_une_nouvelle_entreprise(
     }
 
     for REGLEMENTATION in REGLEMENTATIONS:
-        mock_est_soumis = mocker.patch(
+        mocker.patch(
             f"{REGLEMENTATION.__module__}.{REGLEMENTATION.__name__}.est_soumis",
             return_value=status_est_soumis,
         )
@@ -310,7 +310,7 @@ def test_lors_d_une_simulation_les_donnees_d_une_entreprise_avec_des_caracterist
         "reglementations.views.base.Reglementation.est_soumis"
     )
 
-    response = client.post("/simulation", data=data, follow=True)
+    client.post("/simulation", data=data, follow=True)
 
     entreprise.refresh_from_db()
     assert entreprise.date_cloture_exercice == date_cloture_dernier_exercice
@@ -419,7 +419,7 @@ def test_lors_d_une_simulation_les_donnees_d_une_entreprise_avec_utilisateur_ne_
         "reglementations.views.base.Reglementation.est_soumis"
     )
 
-    response = client.post("/simulation", data=data, follow=True)
+    client.post("/simulation", data=data, follow=True)
 
     entreprise.refresh_from_db()
     assert entreprise.date_cloture_exercice is None
@@ -515,7 +515,7 @@ def test_lors_d_une_simulation_les_donnees_d_une_entreprise_sans_caracteristique
         "reglementations.views.base.Reglementation.est_soumis"
     )
 
-    response = client.post("/simulation", data=data, follow=True)
+    client.post("/simulation", data=data, follow=True)
 
     entreprise.refresh_from_db()
     assert entreprise.date_cloture_exercice is None

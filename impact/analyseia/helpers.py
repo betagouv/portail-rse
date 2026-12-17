@@ -71,7 +71,6 @@ def synthese_analyse_v2(analyses):
         "nb_indicateurs_detectes": 0,
         "nb_informations_detectees": 0,
     }
-    champs_detectes = set()
     for analyse in analyses:
         if not analyse.resultat_json_v2:
             break

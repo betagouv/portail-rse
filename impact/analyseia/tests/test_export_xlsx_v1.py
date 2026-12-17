@@ -107,7 +107,7 @@ def test_telechargement_des_resultats_IA_d_une_analyse_non_terminee(
 def test_telechargement_des_resultats_IA_d_un_document_inexistant(
     rendu, client, entreprise_factory, alice
 ):
-    entreprise = entreprise_factory(utilisateur=alice)
+    entreprise_factory(utilisateur=alice)
     client.force_login(alice)
 
     response = client.get(
@@ -121,7 +121,7 @@ def test_telechargement_des_resultats_IA_d_un_document_inexistant(
 def test_telechargement_des_resultats_IA_d_un_document_redirige_vers_la_connexion_si_non_connecté(
     rendu, client, entreprise_factory, alice, analyse
 ):
-    entreprise = entreprise_factory(identifiant="000000089", utilisateur=alice)
+    entreprise_factory(identifiant="000000089", utilisateur=alice)
 
     response = client.get(
         reverse("analyseia:resultat_v1", args=[analyse.id, rendu]),

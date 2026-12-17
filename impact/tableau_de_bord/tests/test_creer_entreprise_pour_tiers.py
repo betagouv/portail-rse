@@ -48,7 +48,7 @@ def test_rattachement_entreprise_existante_avec_administrateur(
     Habilitation.ajouter(entreprise, alice, UserRole.ADMINISTRATEUR)
 
     client.force_login(conseiller_rse)
-    response = client.post(
+    client.post(
         reverse("tableau_de_bord:conseiller"),
         {
             "siren": "123456789",
@@ -99,7 +99,7 @@ def test_rattachement_entreprise_sans_administrateur_avec_email_reussit(
     # Pas d'administrateur ajoute
 
     client.force_login(conseiller_rse)
-    response = client.post(
+    client.post(
         reverse("tableau_de_bord:conseiller"),
         {
             "siren": "345678908",
@@ -138,7 +138,7 @@ def test_creation_entreprise_reussie(
     mock_search.return_value = entreprise
 
     client.force_login(conseiller_rse)
-    response = client.post(
+    client.post(
         reverse("tableau_de_bord:conseiller"),
         {
             "siren": "111222337",
@@ -171,7 +171,7 @@ def test_email_invitation_envoye_avec_bonnes_donnees(
     client, conseiller_rse, entreprise_factory, mailoutbox
 ):
     """L'email d'invitation est envoyé avec les bonnes données (sans mock)."""
-    entreprise = entreprise_factory(identifiant="111000113")
+    entreprise_factory(identifiant="111000113")
     # Pas d'administrateur
 
     client.force_login(conseiller_rse)
@@ -202,7 +202,7 @@ def test_email_invitation_nouvel_utilisateur_route_proconnect(
     client, conseiller_rse, entreprise_factory, mailoutbox
 ):
     """L'URL dans l'email pointe vers la landing ProConnect pour un nouvel utilisateur."""
-    entreprise = entreprise_factory(identifiant="333000339")
+    entreprise_factory(identifiant="333000339")
 
     client.force_login(conseiller_rse)
     client.post(

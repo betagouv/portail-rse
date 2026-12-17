@@ -383,7 +383,7 @@ def test_edit_account_info_and_not_conseiller_rse(client, alice_with_password):
         "action": "update-account",
     }
 
-    response = client.post("/mon-compte", data=data, follow=True)
+    client.post("/mon-compte", data=data, follow=True)
 
     alice.refresh_from_db()
     assert not alice.is_conseiller_rse
@@ -587,8 +587,7 @@ def test_invitation_sur_une_entreprise_etrangere_acceptee_apres_connexion_par_mo
 
 
 def test_erreur_page_invitation_car_invitation_n_existe_pas(client, entreprise_factory):
-    entreprise = entreprise_factory(identifiant="130025265")  # Dinum
-    now = datetime(2025, 5, 9, 14, 30, tzinfo=UTC)
+    entreprise_factory(identifiant="130025265")  # Dinum
 
     response = client.get("/invitation/42/CODE")
 

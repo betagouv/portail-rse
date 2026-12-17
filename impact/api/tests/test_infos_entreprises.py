@@ -196,7 +196,7 @@ def test_recherche_par_nom_ou_siren_echecs_api_recherche_entreprises_et_api_sire
     )
 
     with pytest.raises(APIError) as e:
-        resultats = recherche_par_nom_ou_siren(RECHERCHE)
+        recherche_par_nom_ou_siren(RECHERCHE)
 
     mock_api_recherche_textuelle.assert_called_once_with(RECHERCHE)
     mock_api_recherche_unites_legales_par_nom_ou_siren.assert_called_once_with(

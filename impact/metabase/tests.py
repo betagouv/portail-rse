@@ -225,7 +225,7 @@ def test_synchronise_une_entreprise_plusieurs_fois(entreprise_factory):
 
 @pytest.mark.django_db(transaction=True, databases=["default", METABASE_DATABASE_NAME])
 def test_synchronise_une_entreprise_sans_caracteristiques_annuelles():
-    entreprise = Entreprise.objects.create(
+    Entreprise.objects.create(
         identifiant="000000001", denomination="Entreprise SAS"
     )
 
@@ -665,9 +665,9 @@ def test_synchronise_tous_les_rapports_VSME_d_une_entreprise(
     alice, entreprise_factory, mock_api_egapro
 ):
     entreprise = entreprise_factory(identifiant="000000001", utilisateur=alice)
-    vsme_2023 = RapportVSME.objects.create(entreprise=entreprise, annee=2023)
-    vsme_2024 = RapportVSME.objects.create(entreprise=entreprise, annee=2024)
-    vsme_2025 = RapportVSME.objects.create(entreprise=entreprise, annee=2025)
+    RapportVSME.objects.create(entreprise=entreprise, annee=2023)
+    RapportVSME.objects.create(entreprise=entreprise, annee=2024)
+    RapportVSME.objects.create(entreprise=entreprise, annee=2025)
 
     call_command("sync_metabase")
 
