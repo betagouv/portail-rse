@@ -10,10 +10,6 @@ from django.shortcuts import redirect
 from django.shortcuts import render
 from django.urls import reverse_lazy
 
-from .context import tableau_de_bord_menu_context
-from .forms import AjoutEntrepriseConseillerForm
-from .forms import AnticipationForm
-from .metriques import calculer_metriques_entreprise
 from api.exceptions import APIError
 from entreprises.decorators import entreprise_avec_siren_requis
 from entreprises.decorators import entreprise_qualifiee_requise
@@ -36,6 +32,11 @@ from utils.messages import message_error_sans_html
 from utils.messages import message_success_sans_html
 from utils.messages import message_warning_avec_html
 from utils.messages import message_warning_sans_html
+
+from .context import tableau_de_bord_menu_context
+from .forms import AjoutEntrepriseConseillerForm
+from .forms import AnticipationForm
+from .metriques import calculer_metriques_entreprise
 
 
 @login_required

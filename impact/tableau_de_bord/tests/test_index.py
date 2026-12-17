@@ -2,7 +2,6 @@ from django.urls import reverse
 
 from habilitations.models import Habilitation
 
-
 INDEX_URL = "/tableau-de-bord/{id_public}/reglementations/index/"
 
 

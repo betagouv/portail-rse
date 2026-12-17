@@ -2,8 +2,8 @@ import pytest
 from django.urls import reverse
 
 from entreprises.models import CaracteristiquesAnnuelles
-from reglementations.models import BDESE_300
 from reglementations.models import BDESE_50_300
+from reglementations.models import BDESE_300
 from reglementations.models import BDESEAvecAccord
 from reglementations.models import derniere_annee_a_remplir_bdese
 from reglementations.views.base import ReglementationStatus

@@ -1,6 +1,5 @@
 import pytest
 
-
 # Tests pour la propriété doit_choisir_type_utilisateur
 
 

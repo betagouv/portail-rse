@@ -4,7 +4,6 @@ from urllib.parse import quote
 import geojson
 from django import template
 
-
 register = template.Library()
 
 

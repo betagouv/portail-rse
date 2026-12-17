@@ -9,7 +9,6 @@ from entreprises.forms import est_superieur
 from entreprises.forms import PreremplissageSirenForm
 from entreprises.models import CaracteristiquesAnnuelles
 
-
 DATA_VALIDE = {
     "confirmation_naf": "01.11Z",
     "date_cloture_exercice": date(2022, 12, 31),

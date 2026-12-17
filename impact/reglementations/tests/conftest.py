@@ -4,8 +4,8 @@ from django.core.files.base import ContentFile
 from analyseia.models import AnalyseIA
 from entreprises.models import CaracteristiquesAnnuelles
 from habilitations.models import Habilitation
-from reglementations.models import BDESE_300
 from reglementations.models import BDESE_50_300
+from reglementations.models import BDESE_300
 from reglementations.models import BDESEAvecAccord
 
 

@@ -7,8 +7,8 @@ from entreprises.models import ActualisationCaracteristiquesAnnuelles
 from entreprises.models import CaracteristiquesAnnuelles
 from entreprises.models import Entreprise
 from habilitations.models import Habilitation
-from reglementations.models import BDESE_300
 from reglementations.models import BDESE_50_300
+from reglementations.models import BDESE_300
 from reglementations.models import BDESEAvecAccord
 from reglementations.models import RapportCSRD
 

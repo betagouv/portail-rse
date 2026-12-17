@@ -8,9 +8,6 @@ from django.shortcuts import redirect
 from django.shortcuts import render
 
 import api.infos_entreprise
-from .decorators import entreprise_avec_siren_requis
-from .models import CODE_PAYS_FRANCE
-from .models import Entreprise
 from api.exceptions import APIError
 from entreprises.forms import EntrepriseAttachForm
 from entreprises.forms import EntrepriseDetachForm
@@ -21,6 +18,10 @@ from habilitations.models import HabilitationError
 from users.forms import message_erreur_administrateurs
 from utils.messages import message_error_sans_html
 from utils.messages import message_success_sans_html
+
+from .decorators import entreprise_avec_siren_requis
+from .models import CODE_PAYS_FRANCE
+from .models import Entreprise
 
 
 def get_current_entreprise(request):

@@ -2,11 +2,11 @@ import django.utils.http
 from django.conf import settings
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.views import redirect_to_login
 from django.contrib.auth.views import (
     PasswordResetConfirmView as BasePasswordResetConfirmView,
 )
 from django.contrib.auth.views import PasswordResetView as BasePasswordResetView
+from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import BadRequest
 from django.core.exceptions import ValidationError
 from django.core.mail import EmailMessage
@@ -14,12 +14,6 @@ from django.shortcuts import redirect
 from django.shortcuts import render
 from django.urls import reverse
 
-from .forms import ChoixTypeUtilisateurForm
-from .forms import CreationCompteEtrangerForm
-from .forms import ProconnectUserEditionForm
-from .forms import UserEditionForm
-from .forms import UserPasswordForm
-from .models import User
 from invitations.models import Invitation
 from logs import event_logger as logger
 from utils.messages import message_error_sans_html
@@ -28,6 +22,13 @@ from utils.messages import message_warning_sans_html
 from utils.tokens import check_token
 from utils.tokens import make_token
 from utils.tokens import uidb64
+
+from .forms import ChoixTypeUtilisateurForm
+from .forms import CreationCompteEtrangerForm
+from .forms import ProconnectUserEditionForm
+from .forms import UserEditionForm
+from .forms import UserPasswordForm
+from .models import User
 
 
 def creation(request):

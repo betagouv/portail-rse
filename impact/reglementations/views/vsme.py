@@ -7,6 +7,7 @@ from reglementations.views.base import Reglementation
 from reglementations.views.base import ReglementationAction
 from reglementations.views.base import ReglementationStatus
 
+
 class VSMEReglementation(Reglementation):
     id = "vsme"
     title = "Standard volontaire européen - VSME"

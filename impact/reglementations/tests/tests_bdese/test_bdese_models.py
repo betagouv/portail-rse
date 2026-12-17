@@ -4,8 +4,8 @@ from django.db.utils import IntegrityError
 from freezegun import freeze_time
 
 from reglementations.models import annees_a_remplir_bdese
-from reglementations.models import BDESE_300
 from reglementations.models import BDESE_50_300
+from reglementations.models import BDESE_300
 from reglementations.models import BDESEAvecAccord
 from reglementations.models import BDESEError
 from reglementations.models import CategoryField

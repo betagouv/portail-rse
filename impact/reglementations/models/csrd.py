@@ -7,13 +7,14 @@ from django.db.models import IntegerField
 from django.db.models.query import Cast
 from django.urls import reverse_lazy
 
+from analyseia.models import AnalyseIA
+from utils.models import TimestampedModel
+
 from ..enums import EnjeuNormalise
 from ..enums import ENJEUX_NORMALISES
 from ..enums import ESRS
 from ..enums import EtapeCSRD
 from ..enums import ETAPES_CSRD
-from analyseia.models import AnalyseIA
-from utils.models import TimestampedModel
 
 
 class RapportCSRDQuerySet(models.QuerySet):

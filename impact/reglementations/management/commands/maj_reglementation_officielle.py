@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 
-from reglementations.models.bdse import BDESE_300
 from reglementations.models.bdse import BDESE_50_300
+from reglementations.models.bdse import BDESE_300
 from reglementations.models.bdse import BDESEAvecAccord
 from reglementations.models.csrd import RapportCSRD
 

@@ -19,14 +19,6 @@ from openpyxl import load_workbook
 from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.utils.exceptions import IllegalCharacterError
 
-from .decorators import analyse_requise
-from .decorators import csrd_valide_si_presente
-from .forms import AnalyseIAForm
-from .helpers import normalise_titre_esrs
-from .helpers import normalise_titre_pour_nom_de_fichier
-from .helpers import synthese_analyse_v1
-from .helpers import synthese_analyse_v2
-from .models import AnalyseIA
 from api import analyse_ia
 from api.exceptions import APIError
 from entreprises.decorators import entreprise_requise
@@ -41,6 +33,15 @@ from utils.messages import message_success_sans_html
 from utils.xlsx import xlsx_response
 from vsme.models import ExigenceDePublication
 from vsme.models import Indicateur
+
+from .decorators import analyse_requise
+from .decorators import csrd_valide_si_presente
+from .forms import AnalyseIAForm
+from .helpers import normalise_titre_esrs
+from .helpers import normalise_titre_pour_nom_de_fichier
+from .helpers import synthese_analyse_v1
+from .helpers import synthese_analyse_v2
+from .models import AnalyseIA
 
 
 def _contexte_analyses(entreprise, form=None):

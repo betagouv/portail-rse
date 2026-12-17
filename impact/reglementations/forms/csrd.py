@@ -6,7 +6,6 @@ from django.forms.widgets import RadioSelect
 from reglementations.models.csrd import Enjeu
 from reglementations.models.csrd import RapportCSRD
 
-
 MAX_UPLOAD_SIZE = 50 * 1024 * 1024
 
 

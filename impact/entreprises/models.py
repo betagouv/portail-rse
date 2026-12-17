@@ -17,8 +17,8 @@ from api.exceptions import APIError
 from habilitations.enums import UserRole
 from utils.codes_naf import CODES_NAF
 from utils.models import TimestampedModel
-from utils.pays import CODES_PAYS_ETRANGER_SIRENE
 from utils.pays import CODE_PAYS_FRANCE
+from utils.pays import CODES_PAYS_ETRANGER_SIRENE
 from utils.pays import CODES_PAYS_ISO_3166_1
 from utils.pays import PAYS_DISPONIBLES
 

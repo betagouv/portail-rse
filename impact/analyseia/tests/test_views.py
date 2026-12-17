@@ -1,7 +1,6 @@
 import html
 
 import pytest
-
 from django.conf import settings
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse

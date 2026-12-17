@@ -1,8 +1,8 @@
 from django import forms
 from django.contrib import admin
 
-from reglementations.models import BDESE_300
 from reglementations.models import BDESE_50_300
+from reglementations.models import BDESE_300
 from reglementations.models import BDESEAvecAccord
 from reglementations.models import CategoryType
 from reglementations.models.csrd import RapportCSRD
