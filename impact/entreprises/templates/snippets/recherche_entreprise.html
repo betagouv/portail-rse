@@ -13,7 +13,7 @@
                        hx-target="#htmx-resultats-recherche-entreprise"
                        hx-indicator=".htmx-indicator"
                        value="{{ form.siren.value|default:'' }}">
-                <img src="{% static 'img/spinner.svg' %}" width="40" alt="Spinner d'attente" class="htmx-indicator">
+                <img src="{% static 'img/spinner.svg' %}" width="40" alt="Spinner d'attente" class="htmx-indicator" aria-hidden="true">
             </div>
             <div id="htmx-resultats-recherche-entreprise">
                 {% include "fragments/resultats_recherche_entreprise.html" %}

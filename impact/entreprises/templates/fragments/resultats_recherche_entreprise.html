@@ -43,7 +43,7 @@
         </a>
     </p>
     {% if entreprises and entreprises|length > 2 %}
-        <img src="{% static 'img/spinner.svg' %}" width="40" alt="Spinner d'attente" class="htmx-indicator">
+        <img src="{% static 'img/spinner.svg' %}" width="40" alt="Spinner d'attente" class="htmx-indicator" aria-hidden="true">
     {% endif %}
 {% elif form.siren.value %}
     {{ form.siren.as_hidden }}

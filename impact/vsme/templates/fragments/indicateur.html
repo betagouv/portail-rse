@@ -94,7 +94,7 @@
                                                                     {{ field.as_hidden }}
                                                                 {% elif field.field.is_computed %}
                                                                     {{ field|get_field_display|default_if_none:"<span class='fr-badge fr-badge--sm'>auto</span>" }}
-                                                                    <img id="htmx-indicator-{{ field.name }}-{{ forloop.parentloop.counter0 }}" src="{% static 'img/spinner.svg' %}" alt="Spinner d'attente" height="30em" class="htmx-indicator">
+                                                                    <img id="htmx-indicator-{{ field.name }}-{{ forloop.parentloop.counter0 }}" src="{% static 'img/spinner.svg' %}" alt="Spinner d'attente" height="30em" class="htmx-indicator"  aria-hidden="true">
                                                                 {% else %}
                                                                     {{ field }}
                                                                     {% if field.field.geolocalisation and field.value and not field.errors %}
@@ -164,7 +164,7 @@
                                                 <span class="fr-hint-text">{{ field.help_text|safe }}</span>
                                             </label>
                                             <output id="{{ field.id_for_label }}" {% if field.field.disabled %}class="output--disabled"{% endif %}>{{ field|get_field_display|default_if_none:"<p class='fr-badge fr-badge--sm'>auto</p>" }}</output>
-                                            <img id="htmx-indicator-{{ field.name }}" src="{% static 'img/spinner.svg' %}" alt="Spinner d'attente" height="30em" class="htmx-indicator">
+                                            <img id="htmx-indicator-{{ field.name }}" src="{% static 'img/spinner.svg' %}" alt="Spinner d'attente" height="30em" class="htmx-indicator" aria-hidden="true">
                                         </div>
                                     {% else %}
                                         {% include 'snippets/field.html' %}
