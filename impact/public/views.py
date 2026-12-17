@@ -98,8 +98,8 @@ def simulation(request):
 def preremplissage_formulaire_simulation(request):
     try:
         siren = request.GET["siren"]
-    except KeyError:
-        raise BadRequest()
+    except KeyError as e:
+        raise BadRequest() from e
     erreur_recherche_entreprise = False
     if siren == settings.SIREN_ENTREPRISE_TEST:
         infos = {

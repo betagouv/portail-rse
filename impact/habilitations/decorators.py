@@ -43,10 +43,10 @@ def role(*required_roles):
                 habilitation = Habilitation.pour(
                     entreprise=entreprise_courante, utilisateur=user
                 )
-            except Habilitation.DoesNotExist:
+            except Habilitation.DoesNotExist as e:
                 raise PermissionDenied(
                     "L'utilisateur n'a pas d'habilitation pour l'entreprise courante."
-                )
+                ) from e
 
             if habilitation.role and not UserRole.autorise(
                 UserRole(habilitation.role), *required_roles

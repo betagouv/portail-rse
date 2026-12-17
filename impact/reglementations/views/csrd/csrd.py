@@ -554,8 +554,8 @@ def gestion_csrd(request, id_public=None, id_etape="introduction"):
     template_name = f"reglementations/csrd/etape-{id_etape}.html"
     try:
         template = get_template(template_name)
-    except TemplateDoesNotExist:
-        raise Http404
+    except TemplateDoesNotExist as e:
+        raise Http404 from e
 
     # En analysant un peu les requêtes exécutées,
     # les fetch sur les habilitations et l'entreprise se répètent (requêtes identiques)
@@ -567,8 +567,8 @@ def gestion_csrd(request, id_public=None, id_etape="introduction"):
     if request.method == "POST":
         try:
             csrd = rapport_csrd(entreprise, annee)
-        except ObjectDoesNotExist:
-            raise Http404
+        except ObjectDoesNotExist as e:
+            raise Http404 from e
         csrd.etape_validee = id_etape
         csrd.save()
         return redirect(
@@ -680,8 +680,8 @@ def csrd_required_with_enjeux(function):
                 annee=datetime.now().year,
             )
             return function(request, id_public, csrd=csrd)
-        except ObjectDoesNotExist:
-            raise Http404("Ce rapport de durabilité n'existe pas")
+        except ObjectDoesNotExist as e:
+            raise Http404("Ce rapport de durabilité n'existe pas") from e
 
     return wrap
 

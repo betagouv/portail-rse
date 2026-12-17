@@ -28,7 +28,7 @@ def indicateurs_bdese(siren, annee):
         with sentry_sdk.new_scope() as scope:
             scope.set_level("info")
             sentry_sdk.capture_exception(e)
-        raise APIError()
+        raise APIError() from e
 
     match response.status_code:
         case 200:
@@ -74,7 +74,7 @@ def is_index_egapro_published(siren, annee):
         with sentry_sdk.new_scope() as scope:
             scope.set_level("info")
             sentry_sdk.capture_exception(e)
-        raise APIError()
+        raise APIError() from e
     match response.status_code:
         case 200:
             return "déclaration" in response.json()

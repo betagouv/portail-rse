@@ -287,8 +287,8 @@ class GeoField(forms.CharField):
             minimized_cleaned_value = f"[{minimized_cleaned_value}]"
         try:
             coordonnees = geojson.loads(minimized_cleaned_value)
-        except JSONDecodeError:
-            raise ValidationError("Les coordonnées sont incorrectes")
+        except JSONDecodeError as e:
+            raise ValidationError("Les coordonnées sont incorrectes") from e
         point = geojson.Point(coordonnees)
         polygon = geojson.Polygon(coordonnees)
         if not point.is_valid and not polygon.is_valid:

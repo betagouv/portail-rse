@@ -25,7 +25,7 @@ def lancement_analyse(document_id, document_url, version_ia, callback_url):
         )
     except Exception as e:
         sentry_sdk.capture_exception(e)
-        raise APIError(SERVER_ERROR)
+        raise APIError(SERVER_ERROR) from e
 
     if response.status_code == 200:
         try:

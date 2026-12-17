@@ -192,7 +192,7 @@ class Habilitation(TimestampedModel):
 
         try:
             cls.objects.get(entreprise=entreprise, user=utilisateur).delete()
-        except Habilitation.DoesNotExist:
+        except Habilitation.DoesNotExist as e:
             logger.warning(
                 "Il n'y a pas d'habilitation pour: entreprise=%s, utilisateur=%s",
                 entreprise,
@@ -200,7 +200,7 @@ class Habilitation(TimestampedModel):
             )
             raise HabilitationError(
                 "Aucune habilitation pour cet l'utilisateur dans cette entreprise"
-            )
+            ) from e
 
     @classmethod
     def existe(cls, entreprise, utilisateur) -> bool:

@@ -28,7 +28,7 @@ def dernier_exercice_comptable(siren):
         with sentry_sdk.new_scope() as scope:
             scope.set_level("info")
             sentry_sdk.capture_exception(e)
-        raise APIError()
+        raise APIError() from e
 
     if response.status_code == 200:
         try:

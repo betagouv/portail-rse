@@ -104,8 +104,8 @@ def invitation(request, id_invitation, code):
     """
     try:
         invitation = Invitation.objects.get(id=id_invitation)
-    except Invitation.DoesNotExist:
-        raise BadRequest("Cette invitation n'existe pas.")
+    except Invitation.DoesNotExist as e:
+        raise BadRequest("Cette invitation n'existe pas.") from e
 
     if invitation.est_expiree:
         raise BadRequest(
@@ -322,8 +322,8 @@ def accepter_invitation(request, id_invitation, code):
     """Permet à un utilisateur existant d'accepter une invitation (quel que soit le rôle)."""
     try:
         invitation = Invitation.objects.get(id=id_invitation)
-    except Invitation.DoesNotExist:
-        raise BadRequest("Cette invitation n'existe pas.")
+    except Invitation.DoesNotExist as e:
+        raise BadRequest("Cette invitation n'existe pas.") from e
 
     if invitation.est_expiree:
         raise BadRequest(

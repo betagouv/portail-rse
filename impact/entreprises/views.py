@@ -224,8 +224,8 @@ def recherche_entreprise(request):
     erreur_recherche_entreprise = None
     try:
         recherche = request.GET["recherche"]
-    except KeyError:
-        raise BadRequest()
+    except KeyError as e:
+        raise BadRequest() from e
     if recherche == settings.SIREN_ENTREPRISE_TEST:
         nombre_resultats = 1
         entreprises = [
