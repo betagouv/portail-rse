@@ -64,7 +64,7 @@ def test_nettoie_entreprise_test_garde_adresse_de_contact_si_elle_existe(
 def test_nettoie_entreprise_test_sans_action_si_pas_d_entreprise_test(db, mocker):
     valeur_retour = Command().handle()
 
-    assert valeur_retour == None
+    assert valeur_retour is None
 
 
 def test_nettoie_entreprise_test_ne_laisse_que_l_entreprise_test_sur_le_compte_utilisateur_test(

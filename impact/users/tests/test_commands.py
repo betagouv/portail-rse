@@ -51,8 +51,8 @@ def test_import_des_contacts(
         }
     ]
     assert request_contact_import.list_ids == [42]
-    assert request_contact_import.update_existing_contacts == True
-    assert request_contact_import.empty_contacts_attributes == True
+    assert request_contact_import.update_existing_contacts is True
+    assert request_contact_import.empty_contacts_attributes is True
 
 
 def test_import_des_contacts_annulé_si_list_id_absent(mocker, settings):
