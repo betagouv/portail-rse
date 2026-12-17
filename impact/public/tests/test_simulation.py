@@ -384,7 +384,6 @@ def test_lors_d_une_simulation_les_donnees_d_une_entreprise_avec_utilisateur_ne_
     La simulation sur une entreprise déjà enregistrée en base avec un utilisateur ne crée pas de caractéristique
     mais calcule quand même les résultats correspondant aux données utilisées lors de la simulation
     """
-
     entreprise = entreprise_non_qualifiee
     Habilitation.ajouter(entreprise, alice, fonctions="Présidente")
 
@@ -482,7 +481,6 @@ def test_lors_d_une_simulation_les_donnees_d_une_entreprise_sans_caracteristique
     La simulation sur une entreprise déjà enregistrée en base sans caracteristiques actuelles enregistre les données de simulation
     et calcule les résultats correspondant aux données utilisées lors de la simulation
     """
-
     entreprise = entreprise_non_qualifiee
 
     effectif = CaracteristiquesAnnuelles.EFFECTIF_10000_ET_PLUS
