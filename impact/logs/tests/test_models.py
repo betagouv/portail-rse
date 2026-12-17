@@ -1,6 +1,6 @@
 import logging
 from datetime import datetime
-from datetime import timezone
+from datetime import UTC
 
 import pytest
 from django.db import connection
@@ -104,12 +104,12 @@ def test_repr_representation():
 
 @pytest.mark.django_db
 def test_created_at_auto_set():
-    avant = datetime.now(timezone.utc)
+    avant = datetime.now(UTC)
     event = EventLog.objects.create(
         level=logging.INFO,
         msg="Test timestamp",
     )
-    apres = datetime.now(timezone.utc)
+    apres = datetime.now(UTC)
 
     assert event.created_at is not None
     assert avant <= event.created_at <= apres

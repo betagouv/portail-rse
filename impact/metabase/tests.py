@@ -1,6 +1,6 @@
 from datetime import date
 from datetime import datetime
-from datetime import timezone
+from datetime import UTC
 
 import pytest
 from django.conf import settings
@@ -49,19 +49,19 @@ def test_synchronise_une_entreprise_qualifiee_sans_groupe(
         date_cloture_dernier_exercice.year,
         date_cloture_dernier_exercice.month,
         date_cloture_dernier_exercice.day,
-        tzinfo=timezone.utc,
+        tzinfo=UTC,
     )
     date_deuxieme_evolution = datetime(
         date_cloture_dernier_exercice.year + 1,
         date_cloture_dernier_exercice.month,
         date_cloture_dernier_exercice.day,
-        tzinfo=timezone.utc,
+        tzinfo=UTC,
     )
     date_troisieme_evolution = datetime(
         date_cloture_dernier_exercice.year + 2,
         date_cloture_dernier_exercice.month,
         date_cloture_dernier_exercice.day,
-        tzinfo=timezone.utc,
+        tzinfo=UTC,
     )
     date_derniere_qualification = date(
         date_cloture_dernier_exercice.year,

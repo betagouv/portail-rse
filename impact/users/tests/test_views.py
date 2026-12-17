@@ -1,7 +1,7 @@
 import html
 from datetime import datetime
 from datetime import timedelta
-from datetime import timezone
+from datetime import UTC
 
 import pytest
 from django.conf import settings
@@ -495,7 +495,7 @@ def test_edit_different_password(client, alice_with_password):
 
 
 def test_update_last_connection_date(client, alice_with_password):
-    now = datetime(2023, 1, 27, 16, 1, tzinfo=timezone.utc)
+    now = datetime(2023, 1, 27, 16, 1, tzinfo=UTC)
     with freeze_time(now):
         response = client.post(
             "/connexion",
@@ -588,7 +588,7 @@ def test_invitation_sur_une_entreprise_etrangere_acceptee_apres_connexion_par_mo
 
 def test_erreur_page_invitation_car_invitation_n_existe_pas(client, entreprise_factory):
     entreprise = entreprise_factory(identifiant="130025265")  # Dinum
-    now = datetime(2025, 5, 9, 14, 30, tzinfo=timezone.utc)
+    now = datetime(2025, 5, 9, 14, 30, tzinfo=UTC)
 
     response = client.get("/invitation/42/CODE")
 
@@ -599,7 +599,7 @@ def test_erreur_page_invitation_car_invitation_n_existe_pas(client, entreprise_f
 
 def test_erreur_page_invitation_car_invitation_expirée(client, entreprise_factory):
     entreprise = entreprise_factory(identifiant="130025265")  # Dinum
-    now = datetime(2025, 5, 9, 14, 30, tzinfo=timezone.utc)
+    now = datetime(2025, 5, 9, 14, 30, tzinfo=UTC)
     with freeze_time(now):
         invitation = Invitation.objects.create(
             entreprise=entreprise, email="alice@portail.example"
