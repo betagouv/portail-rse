@@ -99,7 +99,6 @@ def test_lors_d_une_anticipation_les_donnees_d_une_entreprise_avec_utilisateur_n
     Une anticipation ne modifie pas de caractéristique
     mais calcule quand même les résultats correspondant aux données utilisées lors de la simulation
     """
-
     donnees_initiales = {
         "date_cloture_exercice": date(2026, 12, 31),
         "appartient_groupe": True,
