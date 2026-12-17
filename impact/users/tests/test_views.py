@@ -590,7 +590,7 @@ def test_erreur_page_invitation_car_invitation_n_existe_pas(client, entreprise_f
     entreprise = entreprise_factory(identifiant="130025265")  # Dinum
     now = datetime(2025, 5, 9, 14, 30, tzinfo=timezone.utc)
 
-    response = client.get(f"/invitation/42/CODE")
+    response = client.get("/invitation/42/CODE")
 
     assert response.status_code == 400
     content = html.unescape(response.content.decode("utf-8"))

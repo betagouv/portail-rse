@@ -230,7 +230,7 @@ def test_tableau_de_bord_resume_entreprise_non_qualifiee_affiche_un_avertissemen
     assert context["nombre_reglementations_applicables"] == "?"
     content = html.unescape(response.content.decode("utf-8"))
     assert (
-        f"Votre profil entreprise est incomplet ou doit être mis à jour suite à l'évolution d'une réglementation"
+        "Votre profil entreprise est incomplet ou doit être mis à jour suite à l'évolution d'une réglementation"
         in content
     ), content
     url_qualification = reverse(

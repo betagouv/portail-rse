@@ -56,7 +56,7 @@ def test_reglementations_entreprise_non_qualifiee_redirige_vers_la_qualification
 
     content = html.unescape(response.content.decode("utf-8"))
     assert (
-        f"Votre profil entreprise est incomplet ou doit être mis à jour suite à l'évolution d'une réglementation."
+        "Votre profil entreprise est incomplet ou doit être mis à jour suite à l'évolution d'une réglementation."
         in content
     ), content
 
@@ -120,7 +120,7 @@ def test_reglementation_entreprise_non_qualifiee_redirige_vers_la_qualification(
 
     content = html.unescape(response.content.decode("utf-8"))
     assert (
-        f"Votre profil entreprise est incomplet ou doit être mis à jour suite à l'évolution d'une réglementation."
+        "Votre profil entreprise est incomplet ou doit être mis à jour suite à l'évolution d'une réglementation."
         in content
     ), content
 

@@ -1088,7 +1088,7 @@ def test_telechargement_d_un_rapport_vsme_inexistant(client, entreprise_factory,
     entreprise = entreprise_factory(utilisateur=alice)
     client.force_login(alice)
 
-    response = client.get(f"/vsme/42/export/xlsx")
+    response = client.get("/vsme/42/export/xlsx")
 
     assert response.status_code == 404
 
