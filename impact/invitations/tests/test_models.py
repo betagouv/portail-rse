@@ -1,6 +1,6 @@
 from datetime import datetime
 from datetime import timedelta
-from datetime import timezone
+from datetime import UTC
 
 from django.conf import settings
 from freezegun import freeze_time
@@ -11,7 +11,7 @@ from invitations.models import Invitation
 
 
 def test_date_d_expiration_d_une_invitation(db, entreprise_non_qualifiee):
-    now = datetime(2025, 5, 9, 14, 30, tzinfo=timezone.utc)
+    now = datetime(2025, 5, 9, 14, 30, tzinfo=UTC)
     with freeze_time(now):
         invitation = Invitation.objects.create(
             entreprise=entreprise_non_qualifiee, email="alice@domaine.test"
@@ -23,7 +23,7 @@ def test_date_d_expiration_d_une_invitation(db, entreprise_non_qualifiee):
 
 
 def test_invitation_expirée(db, entreprise_non_qualifiee):
-    now = datetime(2025, 5, 9, 14, 30, tzinfo=timezone.utc)
+    now = datetime(2025, 5, 9, 14, 30, tzinfo=UTC)
     with freeze_time(now):
         invitation = Invitation.objects.create(
             entreprise=entreprise_non_qualifiee, email="alice@domaine.test"
@@ -57,7 +57,7 @@ def test_accepter(alice, entreprise_factory, django_user_model):
         inviteur=alice,
         role=UserRole.CONTRIBUTEUR,
     )
-    date_acceptation = datetime(2025, 5, 9, 14, 30, tzinfo=timezone.utc)
+    date_acceptation = datetime(2025, 5, 9, 14, 30, tzinfo=UTC)
     bob = django_user_model.objects.create(
         prenom="Bob",
         nom="Dylan",

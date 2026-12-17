@@ -1,7 +1,7 @@
 from datetime import date
 from datetime import datetime
 from datetime import timedelta
-from datetime import timezone
+from datetime import UTC
 
 import pytest
 from django.db import IntegrityError
@@ -22,7 +22,7 @@ from entreprises.models import est_dans_EEE
 
 @pytest.mark.django_db(transaction=True)
 def test_entreprise():
-    now = datetime(2023, 1, 27, 16, 1, tzinfo=timezone.utc)
+    now = datetime(2023, 1, 27, 16, 1, tzinfo=UTC)
 
     with freeze_time(now):
         entreprise = Entreprise.objects.create(
@@ -545,20 +545,20 @@ def test_caracteristiques_actuelles_selon_la_date_de_cloture(entreprise_non_qual
         caracs = entreprise_non_qualifiee.actualise_caracteristiques(actualisation)
         caracs.save()
 
-    with freeze_time(datetime(2023, 1, 27, 16, 1, tzinfo=timezone.utc)):
+    with freeze_time(datetime(2023, 1, 27, 16, 1, tzinfo=UTC)):
         assert entreprise_non_qualifiee.caracteristiques_actuelles().annee == 2022
 
-    with freeze_time(datetime(2023, 11, 27, 16, 1, tzinfo=timezone.utc)):
+    with freeze_time(datetime(2023, 11, 27, 16, 1, tzinfo=UTC)):
         assert entreprise_non_qualifiee.caracteristiques_actuelles().annee == 2023
 
-    with freeze_time(datetime(2024, 11, 27, 16, 1, tzinfo=timezone.utc)):
+    with freeze_time(datetime(2024, 11, 27, 16, 1, tzinfo=UTC)):
         assert entreprise_non_qualifiee.caracteristiques_actuelles() is None
 
 
 def test_caracteristiques_actuelles_annee_bissextile(entreprise_factory):
     entreprise = entreprise_factory(date_cloture_exercice=date(2024, 2, 29))
 
-    with freeze_time(datetime(2025, 1, 27, 16, 1, tzinfo=timezone.utc)):
+    with freeze_time(datetime(2025, 1, 27, 16, 1, tzinfo=UTC)):
         assert entreprise.caracteristiques_actuelles().annee == 2024
 
 

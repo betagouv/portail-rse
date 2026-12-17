@@ -1,6 +1,6 @@
 from datetime import datetime
 from datetime import timedelta
-from datetime import timezone
+from datetime import UTC
 
 from django.conf import settings
 from django.db import models
@@ -40,7 +40,7 @@ class Invitation(TimestampedModel):
 
     @property
     def est_expiree(self):
-        return self.date_expiration <= datetime.now(tz=timezone.utc)
+        return self.date_expiration <= datetime.now(tz=UTC)
 
     def accepter(self, utilisateur, fonctions=None):
         Habilitation.ajouter(
@@ -51,6 +51,6 @@ class Invitation(TimestampedModel):
             invitation=self,
         )
 
-        self.date_acceptation = datetime.now(timezone.utc)
+        self.date_acceptation = datetime.now(UTC)
         self.save()
         return self
