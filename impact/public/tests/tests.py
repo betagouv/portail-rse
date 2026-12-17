@@ -137,7 +137,7 @@ def test_fragments_entete_de_page_si_visiteur_non_connecté(client):
     assert "Se connecter" in content
 
 
-def test_fragments_entete_de_page_si_visiteur_non_connecté(client, alice):
+def test_fragments_entete_de_page_si_visiteur_connecté(client, alice):
     client.force_login(alice)
 
     response = client.get("/liens-menu")
