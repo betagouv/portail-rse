@@ -82,7 +82,7 @@ class Categorie(Enum):
 class ExigenceDePublication:
     code: str
     nom: str
-    categorie: "Categorie"
+    categorie: Categorie
     url_infos: str = ""
 
     def load_json_schema(self):

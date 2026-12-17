@@ -18,7 +18,7 @@ class UserRole(models.TextChoices):
     LECTEUR = "lecteur", "Lecteur"
 
     @override
-    def __eq__(self, other: "UserRole") -> bool:
+    def __eq__(self, other: UserRole) -> bool:
         if not isinstance(other, UserRole):
             return NotImplemented
         return self.value == other.value
@@ -30,28 +30,28 @@ class UserRole(models.TextChoices):
     # Probablement à cause du contexte Django, mais pourquoi ? Sinon c'est un bug en 3.12.x mais j'en doute.
     # En attendant, je réimplémente toutes les méthodes de comparaison manuellement : les tests passent (!)
 
-    def __lt__(self, other: "UserRole") -> bool:
+    def __lt__(self, other: UserRole) -> bool:
         if not isinstance(other, UserRole):
             return NotImplemented
         return self._sort_order_ > other._sort_order_
 
-    def __gt__(self, other: "UserRole") -> bool:
+    def __gt__(self, other: UserRole) -> bool:
         if not isinstance(other, UserRole):
             return NotImplemented
         return self._sort_order_ < other._sort_order_
 
-    def __le__(self, other: "UserRole") -> bool:
+    def __le__(self, other: UserRole) -> bool:
         if not isinstance(other, UserRole):
             return NotImplemented
         return self._sort_order_ >= other._sort_order_
 
-    def __ge__(self, other: "UserRole") -> bool:
+    def __ge__(self, other: UserRole) -> bool:
         if not isinstance(other, UserRole):
             return NotImplemented
         return self._sort_order_ <= other._sort_order_
 
     @classmethod
-    def autorise(cls, role_utilisateur: "UserRole", *roles: "UserRole") -> bool:
+    def autorise(cls, role_utilisateur: UserRole, *roles: UserRole) -> bool:
         # vérifie si le rôle utilisateur est supérieur ou égal à un des rôles donnés
         if not isinstance(role_utilisateur, UserRole) or not all(
             isinstance(r, UserRole) for r in roles

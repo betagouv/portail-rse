@@ -68,7 +68,7 @@ class TitreESRS(Enum):
 class EnjeuNormalise:
     esrs: ESRS
     nom: str
-    children: list["EnjeuNormalise"] = field(default_factory=list)
+    children: list[EnjeuNormalise] = field(default_factory=list)
     description: str = ""
 
 
