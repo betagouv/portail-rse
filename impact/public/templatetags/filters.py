@@ -26,7 +26,6 @@ def display_field(field):
         return "oui" if field else "non"
     else:
         return field
-    return field if field else "non renseigné"
 
 
 @register.filter
