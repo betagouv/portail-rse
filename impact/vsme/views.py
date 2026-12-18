@@ -158,8 +158,8 @@ def _envoie_partage_vsme_email(rapport_vsme, destinataire):
         "nom_entreprise": rapport_vsme.entreprise.denomination,
         "exercice": rapport_vsme.exercice.annees_formattees,
     }
-    email.attach("vsme.xlsx", xlsx_bytes(_genere_xlsx(rapport_vsme)), XLSX_CONTENT_TYPE)
-    email.attach("vsme.pptx", pptx_bytes(_genere_pptx(rapport_vsme)), PPTX_CONTENT_TYPE)
+    email.attach("vs.xlsx", xlsx_bytes(_genere_xlsx(rapport_vsme)), XLSX_CONTENT_TYPE)
+    email.attach("vs.pptx", pptx_bytes(_genere_pptx(rapport_vsme)), PPTX_CONTENT_TYPE)
     email.send()
 
 
@@ -498,7 +498,7 @@ def export_vsme_xlsx(request, rapport_vsme):
         {"rapportVsme": rapport_vsme.id, "idUtilisateur": request.user.pk},
     )
 
-    return xlsx_response(_genere_xlsx(rapport_vsme), "vsme.xlsx")
+    return xlsx_response(_genere_xlsx(rapport_vsme), "vs.xlsx")
 
 
 def _genere_xlsx(rapport_vsme):
@@ -554,7 +554,7 @@ def export_vsme_pptx(request, rapport_vsme):
         {"rapportVsme": rapport_vsme.id, "idUtilisateur": request.user.pk},
     )
 
-    return pptx_response(_genere_pptx(rapport_vsme), "vsme.pptx")
+    return pptx_response(_genere_pptx(rapport_vsme), "vs.pptx")
 
 
 def _genere_pptx(rapport_vsme):

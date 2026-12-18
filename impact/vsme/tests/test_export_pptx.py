@@ -57,7 +57,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_pptx(
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/pptx")
 
-    assert response["Content-Disposition"] == "filename=vsme.pptx"
+    assert response["Content-Disposition"] == "filename=vs.pptx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.presentationml.presentation"

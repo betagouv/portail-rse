@@ -133,7 +133,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B1_intégralement_rempl
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -209,7 +209,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B1_avec_indicateurs_non
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -307,7 +307,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B2(
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -462,7 +462,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B4(
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -537,7 +537,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B5(
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -577,7 +577,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B6(
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -603,7 +603,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B7(
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -650,7 +650,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B8(
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -684,7 +684,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B9(
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -713,7 +713,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B10(
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -740,7 +740,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B10_avec_champ_calculé
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -780,7 +780,7 @@ def test_telechargement_d_un_rapport_vsme_au_format_xlsx_B11(
 
     response = client.get(f"/vsme/{rapport_vsme.id}/export/xlsx")
 
-    assert response["Content-Disposition"] == "filename=vsme.xlsx"
+    assert response["Content-Disposition"] == "filename=vs.xlsx"
     assert (
         response["content-type"]
         == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"

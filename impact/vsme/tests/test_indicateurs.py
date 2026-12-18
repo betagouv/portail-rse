@@ -294,11 +294,11 @@ def test_categories_vsme_partage_du_rapport_par_email(
     }
     assert len(mail.attachments) == 2
     nom_fichier, contenu, type_mime = mail.attachments[0]
-    assert nom_fichier == "vsme.xlsx"
+    assert nom_fichier == "vs.xlsx"
     assert type_mime == XLSX_CONTENT_TYPE
     load_workbook(BytesIO(contenu))
     nom_fichier, contenu, type_mime = mail.attachments[1]
-    assert nom_fichier == "vsme.pptx"
+    assert nom_fichier == "vs.pptx"
     assert type_mime == PPTX_CONTENT_TYPE
     Presentation(BytesIO(contenu))
 
