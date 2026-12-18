@@ -816,6 +816,13 @@ def test_convertit_code_pays():
     assert convertit_code_pays(11111) is None  # code inexistant actuellement
 
 
+def test_convertit_code_pays_d_un_pays_ayant_des_territoires():
+    assert convertit_code_pays(99101) == "Danemark"
+    assert convertit_code_pays(99103) == "Norvege"
+    assert convertit_code_pays(99132) == "Royaume-uni"
+    assert convertit_code_pays(99431) == "Aruba"
+
+
 def test_exercice_comptable_est_annee_civile():
     caracteristiques = CaracteristiquesAnnuelles(
         date_cloture_exercice=date(2023, 7, 7),
